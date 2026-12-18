@@ -1,0 +1,18 @@
+{
+  "name": "web95-tests",
+  "version": "1.0.0",
+  "description": "Screenshot and regression checks for the Web95 extension",
+  "scripts": {
+    "shots": "node shoot.mjs",
+    "interact": "node interact.mjs",
+    "v2": "node v2.mjs",
+    "perf": "node heavy.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer-core": "^26.2.0"
+  },
+  "private": true
+}

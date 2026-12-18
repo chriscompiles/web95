@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Web95 Properties</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="window">
+    <div class="titlebar">
+      <img class="ticon" id="appIcon" alt="">
+      <span>Web95 Properties</span>
+      <button class="tb" id="closeBtn" title="Close"></button>
+    </div>
+
+    <div class="tabs"><div class="tab active">General</div></div>
+    <div class="panel">
+      <div class="hero">
+        <img id="heroIcon" alt="">
+        <div>
+          <b>Web95</b><br>
+          Browse the web like it's 1995.
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Appearance</legend>
+        <label><input type="checkbox" id="enabled"> Turn on Web95</label>
+        <label><input type="checkbox" id="frame"> Show the retro browser window</label>
+        <label class="indent"><input type="checkbox" id="compact"> Compact toolbars</label>
+        <label><input type="checkbox" id="cursor"> Classic mouse pointers</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Page background</legend>
+        <div class="row">
+          <label><input type="radio" name="bg" value="grey"> Classic grey</label>
+          <label><input type="radio" name="bg" value="white"> White</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>This website</legend>
+        <label><input type="checkbox" id="siteOff"> Leave <span id="host">this site</span> looking modern</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Home page</legend>
+        <input type="text" id="home" spellcheck="false">
+      </fieldset>
+
+      <p class="hint">Tip: press <b>Alt+Shift+9</b> to switch Web95 on and off.</p>
+    </div>
+
+    <div class="buttons">
+      <button class="btn" id="okBtn">OK</button>
+    </div>
+  </div>
+  <script src="assets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

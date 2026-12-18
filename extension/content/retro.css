@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Web95 — reskin stylesheet
+   Everything is scoped to :root:not(.web95-off) so it applies instantly at
+   page load and switches off the moment content.js adds .web95-off.
+   {{PLACEHOLDERS}} are filled in by build.py.
+   ========================================================================== */
+
+/* ---------- page canvas ---------- */
+:root:not(.web95-off) {
+  color-scheme: light !important;
+  scrollbar-color: auto !important;
+  scrollbar-width: auto !important;
+  --w95-page: #c0c0c0;
+  --w95-ui-font: "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", Tahoma, "Liberation Sans", Arial, sans-serif;
+  --w95-body-font: "Times New Roman", Times, "Liberation Serif", serif;
+  --w95-mono-font: "Courier New", Courier, "Liberation Mono", monospace;
+}
+:root.web95-white:not(.web95-off) { --w95-page: #ffffff; }
+
+:root:not(.web95-off),
+:root:not(.web95-off) body {
+  background: var(--w95-page) !important;
+}
+
+/* ---------- room for the browser frame ---------- */
+:root.web95-frame:not(.web95-off) {
+  margin-top: 114px !important;
+  margin-bottom: 22px !important;
+  scroll-padding-top: 114px !important;
+  scroll-padding-bottom: 22px !important;
+}
+:root.web95-frame.web95-compact:not(.web95-off) {
+  margin-top: 50px !important;
+  scroll-padding-top: 50px !important;
+}
+/* app-style pages that lock html/body to the viewport */
+:root.web95-frame.web95-app:not(.web95-off) {
+  height: calc(100% - 136px) !important;
+  min-height: 0 !important;
+}
+:root.web95-frame.web95-compact.web95-app:not(.web95-off) {
+  height: calc(100% - 72px) !important;
+}
+
+/* ---------- flatten the modern look ---------- */
+:root:not(.web95-off) body :where(*:not(web95-frame)) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  letter-spacing: normal !important;
+}
+/* black text everywhere; SVG icons and logos keep their own colours */
+:root:not(.web95-off) body :where(*:not(web95-frame, svg, svg *)) {
+  color: #000 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+:root:not(.web95-off) body svg[data-w95ink] { color: #000 !important; }
+
+/* body text in Times, except icon fonts and code */
+:root:not(.web95-off) body :where(*:not(web95-frame, i, svg, svg *, code, pre, kbd, samp, tt,
+    [class*="icon" i], [class*="material" i], [class*="symbol" i], [class*="glyph" i],
+    [class^="fa-"], [class*=" fa-"], .fa, .fas, .far, .fab, .fal, .fa-solid, .fa-regular, .fa-brands, [data-icon], [aria-hidden="true"])) {
+  font-family: var(--w95-body-font) !important;
+}
+:root:not(.web95-off) body :where(code, pre, kbd, samp, tt, code *, pre *) {
+  font-family: var(--w95-mono-font) !important;
+}
+
+/* JS-mapped backgrounds (see content.js) */
+:root:not(.web95-off) [data-w95bg="page"] { background-color: var(--w95-page) !important; }
+:root:not(.web95-off) [data-w95grad] { background-image: none !important; }
+:root:not(.web95-off) [data-w95grad-b]::before { background-image: none !important; }
+:root:not(.web95-off) [data-w95grad-a]::after { background-image: none !important; }
+:root:not(.web95-off) [data-w95bg="000000"]{background-color:#000000!important}
+:root:not(.web95-off) [data-w95bg="000033"]{background-color:#000033!important}
+:root:not(.web95-off) [data-w95bg="000066"]{background-color:#000066!important}
+:root:not(.web95-off) [data-w95bg="000099"]{background-color:#000099!important}
+:root:not(.web95-off) [data-w95bg="0000cc"]{background-color:#0000cc!important}
+:root:not(.web95-off) [data-w95bg="0000ff"]{background-color:#0000ff!important}
+:root:not(.web95-off) [data-w95bg="003300"]{background-color:#003300!important}
+:root:not(.web95-off) [data-w95bg="003333"]{background-color:#003333!important}
+:root:not(.web95-off) [data-w95bg="003366"]{background-color:#003366!important}
+:root:not(.web95-off) [data-w95bg="003399"]{background-color:#003399!important}
+:root:not(.web95-off) [data-w95bg="0033cc"]{background-color:#0033cc!important}
+:root:not(.web95-off) [data-w95bg="0033ff"]{background-color:#0033ff!important}
+:root:not(.web95-off) [data-w95bg="006600"]{background-color:#006600!important}
+:root:not(.web95-off) [data-w95bg="006633"]{background-color:#006633!important}
+:root:not(.web95-off) [data-w95bg="006666"]{background-color:#006666!important}
+:root:not(.web95-off) [data-w95bg="006699"]{background-color:#006699!important}
+:root:not(.web95-off) [data-w95bg="0066cc"]{background-color:#0066cc!important}
+:root:not(.web95-off) [data-w95bg="0066ff"]{background-color:#0066ff!important}
+:root:not(.web95-off) [data-w95bg="009900"]{background-color:#009900!important}
+:root:not(.web95-off) [data-w95bg="009933"]{background-color:#009933!important}
+:root:not(.web95-off) [data-w95bg="009966"]{background-color:#009966!important}
+:root:not(.web95-off) [data-w95bg="009999"]{background-color:#009999!important}
+:root:not(.web95-off) [data-w95bg="0099cc"]{background-color:#0099cc!important}
+:root:not(.web95-off) [data-w95bg="0099ff"]{background-color:#0099ff!important}
+:root:not(.web95-off) [data-w95bg="00cc00"]{background-color:#00cc00!important}
+:root:not(.web95-off) [data-w95bg="00cc33"]{background-color:#00cc33!important}
+:root:not(.web95-off) [data-w95bg="00cc66"]{background-color:#00cc66!important}
+:root:not(.web95-off) [data-w95bg="00cc99"]{background-color:#00cc99!important}
+:root:not(.web95-off) [data-w95bg="00cccc"]{background-color:#00cccc!important}
+:root:not(.web95-off) [data-w95bg="00ccff"]{background-color:#00ccff!important}
+:root:not(.web95-off) [data-w95bg="00ff00"]{background-color:#00ff00!important}
+:root:not(.web95-off) [data-w95bg="00ff33"]{background-color:#00ff33!important}
+:root:not(.web95-off) [data-w95bg="00ff66"]{background-color:#00ff66!important}
+:root:not(.web95-off) [data-w95bg="00ff99"]{background-color:#00ff99!important}
+:root:not(.web95-off) [data-w95bg="00ffcc"]{background-color:#00ffcc!important}
+:root:not(.web95-off) [data-w95bg="00ffff"]{background-color:#00ffff!important}
+:root:not(.web95-off) [data-w95bg="330000"]{background-color:#330000!important}
+:root:not(.web95-off) [data-w95bg="330033"]{background-color:#330033!important}
+:root:not(.web95-off) [data-w95bg="330066"]{background-color:#330066!important}
+:root:not(.web95-off) [data-w95bg="330099"]{background-color:#330099!important}
+:root:not(.web95-off) [data-w95bg="3300cc"]{background-color:#3300cc!important}
+:root:not(.web95-off) [data-w95bg="3300ff"]{background-color:#3300ff!important}
+:root:not(.web95-off) [data-w95bg="333300"]{background-color:#333300!important}
+:root:not(.web95-off) [data-w95bg="333333"]{background-color:#333333!important}
+:root:not(.web95-off) [data-w95bg="333366"]{background-color:#333366!important}
+:root:not(.web95-off) [data-w95bg="333399"]{background-color:#333399!important}
+:root:not(.web95-off) [data-w95bg="3333cc"]{background-color:#3333cc!important}
+:root:not(.web95-off) [data-w95bg="3333ff"]{background-color:#3333ff!important}
+:root:not(.web95-off) [data-w95bg="336600"]{background-color:#336600!important}
+:root:not(.web95-off) [data-w95bg="336633"]{background-color:#336633!important}
+:root:not(.web95-off) [data-w95bg="336666"]{background-color:#336666!important}
+:root:not(.web95-off) [data-w95bg="336699"]{background-color:#336699!important}
+:root:not(.web95-off) [data-w95bg="3366cc"]{background-color:#3366cc!important}
+:root:not(.web95-off) [data-w95bg="3366ff"]{background-color:#3366ff!important}
+:root:not(.web95-off) [data-w95bg="339900"]{background-color:#339900!important}
+:root:not(.web95-off) [data-w95bg="339933"]{background-color:#339933!important}
+:root:not(.web95-off) [data-w95bg="339966"]{background-color:#339966!important}
+:root:not(.web95-off) [data-w95bg="339999"]{background-color:#339999!important}
+:root:not(.web95-off) [data-w95bg="3399cc"]{background-color:#3399cc!important}
+:root:not(.web95-off) [data-w95bg="3399ff"]{background-color:#3399ff!important}
+:root:not(.web95-off) [data-w95bg="33cc00"]{background-color:#33cc00!important}
+:root:not(.web95-off) [data-w95bg="33cc33"]{background-color:#33cc33!important}
+:root:not(.web95-off) [data-w95bg="33cc66"]{background-color:#33cc66!important}
+:root:not(.web95-off) [data-w95bg="33cc99"]{background-color:#33cc99!important}
+:root:not(.web95-off) [data-w95bg="33cccc"]{background-color:#33cccc!important}
+:root:not(.web95-off) [data-w95bg="33ccff"]{background-color:#33ccff!important}
+:root:not(.web95-off) [data-w95bg="33ff00"]{background-color:#33ff00!important}
+:root:not(.web95-off) [data-w95bg="33ff33"]{background-color:#33ff33!important}
+:root:not(.web95-off) [data-w95bg="33ff66"]{background-color:#33ff66!important}
+:root:not(.web95-off) [data-w95bg="33ff99"]{background-color:#33ff99!important}
+:root:not(.web95-off) [data-w95bg="33ffcc"]{background-color:#33ffcc!important}
+:root:not(.web95-off) [data-w95bg="33ffff"]{background-color:#33ffff!important}
+:root:not(.web95-off) [data-w95bg="660000"]{background-color:#660000!important}
+:root:not(.web95-off) [data-w95bg="660033"]{background-color:#660033!important}
+:root:not(.web95-off) [data-w95bg="660066"]{background-color:#660066!important}
+:root:not(.web95-off) [data-w95bg="660099"]{background-color:#660099!important}
+:root:not(.web95-off) [data-w95bg="6600cc"]{background-color:#6600cc!important}
+:root:not(.web95-off) [data-w95bg="6600ff"]{background-color:#6600ff!important}
+:root:not(.web95-off) [data-w95bg="663300"]{background-color:#663300!important}
+:root:not(.web95-off) [data-w95bg="663333"]{background-color:#663333!important}
+:root:not(.web95-off) [data-w95bg="663366"]{background-color:#663366!important}
+:root:not(.web95-off) [data-w95bg="663399"]{background-color:#663399!important}
+:root:not(.web95-off) [data-w95bg="6633cc"]{background-color:#6633cc!important}
+:root:not(.web95-off) [data-w95bg="6633ff"]{background-color:#6633ff!important}
+:root:not(.web95-off) [data-w95bg="666600"]{background-color:#666600!important}
+:root:not(.web95-off) [data-w95bg="666633"]{background-color:#666633!important}
+:root:not(.web95-off) [data-w95bg="666666"]{background-color:#666666!important}
+:root:not(.web95-off) [data-w95bg="666699"]{background-color:#666699!important}
+:root:not(.web95-off) [data-w95bg="6666cc"]{background-color:#6666cc!important}
+:root:not(.web95-off) [data-w95bg="6666ff"]{background-color:#6666ff!important}
+:root:not(.web95-off) [data-w95bg="669900"]{background-color:#669900!important}
+:root:not(.web95-off) [data-w95bg="669933"]{background-color:#669933!important}
+:root:not(.web95-off) [data-w95bg="669966"]{background-color:#669966!important}
+:root:not(.web95-off) [data-w95bg="669999"]{background-color:#669999!important}
+:root:not(.web95-off) [data-w95bg="6699cc"]{background-color:#6699cc!important}
+:root:not(.web95-off) [data-w95bg="6699ff"]{background-color:#6699ff!important}
+:root:not(.web95-off) [data-w95bg="66cc00"]{background-color:#66cc00!important}
+:root:not(.web95-off) [data-w95bg="66cc33"]{background-color:#66cc33!important}
+:root:not(.web95-off) [data-w95bg="66cc66"]{background-color:#66cc66!important}
+:root:not(.web95-off) [data-w95bg="66cc99"]{background-color:#66cc99!important}
+:root:not(.web95-off) [data-w95bg="66cccc"]{background-color:#66cccc!important}
+:root:not(.web95-off) [data-w95bg="66ccff"]{background-color:#66ccff!important}
+:root:not(.web95-off) [data-w95bg="66ff00"]{background-color:#66ff00!important}
+:root:not(.web95-off) [data-w95bg="66ff33"]{background-color:#66ff33!important}
+:root:not(.web95-off) [data-w95bg="66ff66"]{background-color:#66ff66!important}
+:root:not(.web95-off) [data-w95bg="66ff99"]{background-color:#66ff99!important}
+:root:not(.web95-off) [data-w95bg="66ffcc"]{background-color:#66ffcc!important}
+:root:not(.web95-off) [data-w95bg="66ffff"]{background-color:#66ffff!important}
+:root:not(.web95-off) [data-w95bg="990000"]{background-color:#990000!important}
+:root:not(.web95-off) [data-w95bg="990033"]{background-color:#990033!important}
+:root:not(.web95-off) [data-w95bg="990066"]{background-color:#990066!important}
+:root:not(.web95-off) [data-w95bg="990099"]{background-color:#990099!important}
+:root:not(.web95-off) [data-w95bg="9900cc"]{background-color:#9900cc!important}
+:root:not(.web95-off) [data-w95bg="9900ff"]{background-color:#9900ff!important}
+:root:not(.web95-off) [data-w95bg="993300"]{background-color:#993300!important}
+:root:not(.web95-off) [data-w95bg="993333"]{background-color:#993333!important}
+:root:not(.web95-off) [data-w95bg="993366"]{background-color:#993366!important}
+:root:not(.web95-off) [data-w95bg="993399"]{background-color:#993399!important}
+:root:not(.web95-off) [data-w95bg="9933cc"]{background-color:#9933cc!important}
+:root:not(.web95-off) [data-w95bg="9933ff"]{background-color:#9933ff!important}
+:root:not(.web95-off) [data-w95bg="996600"]{background-color:#996600!important}
+:root:not(.web95-off) [data-w95bg="996633"]{background-color:#996633!important}
+:root:not(.web95-off) [data-w95bg="996666"]{background-color:#996666!important}
+:root:not(.web95-off) [data-w95bg="996699"]{background-color:#996699!important}
+:root:not(.web95-off) [data-w95bg="9966cc"]{background-color:#9966cc!important}
+:root:not(.web95-off) [data-w95bg="9966ff"]{background-color:#9966ff!important}
+:root:not(.web95-off) [data-w95bg="999900"]{background-color:#999900!important}
+:root:not(.web95-off) [data-w95bg="999933"]{background-color:#999933!important}
+:root:not(.web95-off) [data-w95bg="999966"]{background-color:#999966!important}
+:root:not(.web95-off) [data-w95bg="999999"]{background-color:#999999!important}
+:root:not(.web95-off) [data-w95bg="9999cc"]{background-color:#9999cc!important}
+:root:not(.web95-off) [data-w95bg="9999ff"]{background-color:#9999ff!important}
+:root:not(.web95-off) [data-w95bg="99cc00"]{background-color:#99cc00!important}
+:root:not(.web95-off) [data-w95bg="99cc33"]{background-color:#99cc33!important}
+:root:not(.web95-off) [data-w95bg="99cc66"]{background-color:#99cc66!important}
+:root:not(.web95-off) [data-w95bg="99cc99"]{background-color:#99cc99!important}
+:root:not(.web95-off) [data-w95bg="99cccc"]{background-color:#99cccc!important}
+:root:not(.web95-off) [data-w95bg="99ccff"]{background-color:#99ccff!important}
+:root:not(.web95-off) [data-w95bg="99ff00"]{background-color:#99ff00!important}
+:root:not(.web95-off) [data-w95bg="99ff33"]{background-color:#99ff33!important}
+:root:not(.web95-off) [data-w95bg="99ff66"]{background-color:#99ff66!important}
+:root:not(.web95-off) [data-w95bg="99ff99"]{background-color:#99ff99!important}
+:root:not(.web95-off) [data-w95bg="99ffcc"]{background-color:#99ffcc!important}
+:root:not(.web95-off) [data-w95bg="99ffff"]{background-color:#99ffff!important}
+:root:not(.web95-off) [data-w95bg="cc0000"]{background-color:#cc0000!important}
+:root:not(.web95-off) [data-w95bg="cc0033"]{background-color:#cc0033!important}
+:root:not(.web95-off) [data-w95bg="cc0066"]{background-color:#cc0066!important}
+:root:not(.web95-off) [data-w95bg="cc0099"]{background-color:#cc0099!important}
+:root:not(.web95-off) [data-w95bg="cc00cc"]{background-color:#cc00cc!important}
+:root:not(.web95-off) [data-w95bg="cc00ff"]{background-color:#cc00ff!important}
+:root:not(.web95-off) [data-w95bg="cc3300"]{background-color:#cc3300!important}
+:root:not(.web95-off) [data-w95bg="cc3333"]{background-color:#cc3333!important}
+:root:not(.web95-off) [data-w95bg="cc3366"]{background-color:#cc3366!important}
+:root:not(.web95-off) [data-w95bg="cc3399"]{background-color:#cc3399!important}
+:root:not(.web95-off) [data-w95bg="cc33cc"]{background-color:#cc33cc!important}
+:root:not(.web95-off) [data-w95bg="cc33ff"]{background-color:#cc33ff!important}
+:root:not(.web95-off) [data-w95bg="cc6600"]{background-color:#cc6600!important}
+:root:not(.web95-off) [data-w95bg="cc6633"]{background-color:#cc6633!important}
+:root:not(.web95-off) [data-w95bg="cc6666"]{background-color:#cc6666!important}
+:root:not(.web95-off) [data-w95bg="cc6699"]{background-color:#cc6699!important}
+:root:not(.web95-off) [data-w95bg="cc66cc"]{background-color:#cc66cc!important}
+:root:not(.web95-off) [data-w95bg="cc66ff"]{background-color:#cc66ff!important}
+:root:not(.web95-off) [data-w95bg="cc9900"]{background-color:#cc9900!important}
+:root:not(.web95-off) [data-w95bg="cc9933"]{background-color:#cc9933!important}
+:root:not(.web95-off) [data-w95bg="cc9966"]{background-color:#cc9966!important}
+:root:not(.web95-off) [data-w95bg="cc9999"]{background-color:#cc9999!important}
+:root:not(.web95-off) [data-w95bg="cc99cc"]{background-color:#cc99cc!important}
+:root:not(.web95-off) [data-w95bg="cc99ff"]{background-color:#cc99ff!important}
+:root:not(.web95-off) [data-w95bg="cccc00"]{background-color:#cccc00!important}
+:root:not(.web95-off) [data-w95bg="cccc33"]{background-color:#cccc33!important}
+:root:not(.web95-off) [data-w95bg="cccc66"]{background-color:#cccc66!important}
+:root:not(.web95-off) [data-w95bg="cccc99"]{background-color:#cccc99!important}
+:root:not(.web95-off) [data-w95bg="cccccc"]{background-color:#cccccc!important}
+:root:not(.web95-off) [data-w95bg="ccccff"]{background-color:#ccccff!important}
+:root:not(.web95-off) [data-w95bg="ccff00"]{background-color:#ccff00!important}
+:root:not(.web95-off) [data-w95bg="ccff33"]{background-color:#ccff33!important}
+:root:not(.web95-off) [data-w95bg="ccff66"]{background-color:#ccff66!important}
+:root:not(.web95-off) [data-w95bg="ccff99"]{background-color:#ccff99!important}
+:root:not(.web95-off) [data-w95bg="ccffcc"]{background-color:#ccffcc!important}
+:root:not(.web95-off) [data-w95bg="ccffff"]{background-color:#ccffff!important}
+:root:not(.web95-off) [data-w95bg="ff0000"]{background-color:#ff0000!important}
+:root:not(.web95-off) [data-w95bg="ff0033"]{background-color:#ff0033!important}
+:root:not(.web95-off) [data-w95bg="ff0066"]{background-color:#ff0066!important}
+:root:not(.web95-off) [data-w95bg="ff0099"]{background-color:#ff0099!important}
+:root:not(.web95-off) [data-w95bg="ff00cc"]{background-color:#ff00cc!important}
+:root:not(.web95-off) [data-w95bg="ff00ff"]{background-color:#ff00ff!important}
+:root:not(.web95-off) [data-w95bg="ff3300"]{background-color:#ff3300!important}
+:root:not(.web95-off) [data-w95bg="ff3333"]{background-color:#ff3333!important}
+:root:not(.web95-off) [data-w95bg="ff3366"]{background-color:#ff3366!important}
+:root:not(.web95-off) [data-w95bg="ff3399"]{background-color:#ff3399!important}
+:root:not(.web95-off) [data-w95bg="ff33cc"]{background-color:#ff33cc!important}
+:root:not(.web95-off) [data-w95bg="ff33ff"]{background-color:#ff33ff!important}
+:root:not(.web95-off) [data-w95bg="ff6600"]{background-color:#ff6600!important}
+:root:not(.web95-off) [data-w95bg="ff6633"]{background-color:#ff6633!important}
+:root:not(.web95-off) [data-w95bg="ff6666"]{background-color:#ff6666!important}
+:root:not(.web95-off) [data-w95bg="ff6699"]{background-color:#ff6699!important}
+:root:not(.web95-off) [data-w95bg="ff66cc"]{background-color:#ff66cc!important}
+:root:not(.web95-off) [data-w95bg="ff66ff"]{background-color:#ff66ff!important}
+:root:not(.web95-off) [data-w95bg="ff9900"]{background-color:#ff9900!important}
+:root:not(.web95-off) [data-w95bg="ff9933"]{background-color:#ff9933!important}
+:root:not(.web95-off) [data-w95bg="ff9966"]{background-color:#ff9966!important}
+:root:not(.web95-off) [data-w95bg="ff9999"]{background-color:#ff9999!important}
+:root:not(.web95-off) [data-w95bg="ff99cc"]{background-color:#ff99cc!important}
+:root:not(.web95-off) [data-w95bg="ff99ff"]{background-color:#ff99ff!important}
+:root:not(.web95-off) [data-w95bg="ffcc00"]{background-color:#ffcc00!important}
+:root:not(.web95-off) [data-w95bg="ffcc33"]{background-color:#ffcc33!important}
+:root:not(.web95-off) [data-w95bg="ffcc66"]{background-color:#ffcc66!important}
+:root:not(.web95-off) [data-w95bg="ffcc99"]{background-color:#ffcc99!important}
+:root:not(.web95-off) [data-w95bg="ffcccc"]{background-color:#ffcccc!important}
+:root:not(.web95-off) [data-w95bg="ffccff"]{background-color:#ffccff!important}
+:root:not(.web95-off) [data-w95bg="ffff00"]{background-color:#ffff00!important}
+:root:not(.web95-off) [data-w95bg="ffff33"]{background-color:#ffff33!important}
+:root:not(.web95-off) [data-w95bg="ffff66"]{background-color:#ffff66!important}
+:root:not(.web95-off) [data-w95bg="ffff99"]{background-color:#ffff99!important}
+:root:not(.web95-off) [data-w95bg="ffffcc"]{background-color:#ffffcc!important}
+:root:not(.web95-off) [data-w95bg="ffffff"]{background-color:#ffffff!important}
+:root:not(.web95-off) [data-w95bg="c0c0c0"]{background-color:#c0c0c0!important}
+:root:not(.web95-off) [data-w95bg="808080"]{background-color:#808080!important}
+
+/* wrapper-style search boxes: the wrapper becomes one sunken white field */
+:root:not(.web95-off) body [data-w95field] {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+              inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+}
+
+/* ---------- hyperlinks, 1996 style ---------- */
+:root:not(.web95-off) body a[href] {
+  text-decoration: underline !important;
+}
+:root:not(.web95-off) body a:link:not([data-w95imglink]) { color: #0000ee !important; }
+:root:not(.web95-off) body a:visited:not([data-w95imglink]) { color: #551a8b !important; }
+:root:not(.web95-off) body a:link:not([data-w95imglink]):active,
+:root:not(.web95-off) body a:visited:not([data-w95imglink]):active { color: #ff0000 !important; }
+:root:not(.web95-off) body a[href] :where(*:not(svg, svg *)) { color: inherit !important; }
+:root:not(.web95-off) body a[href]:focus-visible { outline: 1px dotted #000 !important; }
+
+/* ---------- headings & rules ---------- */
+:root:not(.web95-off) body hr {
+  border: none !important;
+  border-top: 1px solid #808080 !important;
+  border-bottom: 1px solid #ffffff !important;
+  height: 0 !important;
+  background: none !important;
+}
+
+:root:not(.web95-off) ::selection {
+  background: #000080 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ---------- push buttons ---------- */
+:root:not(.web95-off) body :is(button, input[type="button"], input[type="submit"], input[type="reset"]) {
+  background: #c0c0c0 !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff,
+              inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  font-family: var(--w95-ui-font) !important;
+  font-size: 12px !important;
+  -webkit-font-smoothing: none !important;
+  text-decoration: none !important;
+}
+:root:not(.web95-off) body :is(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a,
+              inset -2px -2px #dfdfdf, inset 2px 2px #808080 !important;
+}
+:root:not(.web95-off) body :is(button, input[type="button"], input[type="submit"], input[type="reset"]):focus-visible {
+  outline: 1px dotted #000 !important;
+  outline-offset: -4px !important;
+}
+:root:not(.web95-off) body :is(button, input[type="button"], input[type="submit"], input[type="reset"]):disabled {
+  color: #808080 !important;
+  text-shadow: 1px 1px 0 #ffffff !important;
+}
+/* text inside buttons uses the UI font too */
+:root:not(.web95-off) body button :where(*:not(svg, svg *, i, [class*="icon" i], [class*="material" i], [class*="symbol" i])) {
+  font-family: var(--w95-ui-font) !important;
+}
+
+/* ---------- text fields ---------- */
+:root:not(.web95-off) body :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"],
+    input[type="password"], input[type="url"], input[type="tel"], input[type="number"], input[type="date"],
+    input[type="datetime-local"], input[type="time"], input[type="month"], input[type="week"], textarea) {
+  background: #ffffff !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+              inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+  font-family: var(--w95-ui-font) !important;
+  font-size: 12px !important;
+  -webkit-font-smoothing: none !important;
+  cursor: text !important;
+  outline: none !important;
+}
+/* the bare input inside a wrapper-style search box */
+:root:not(.web95-off) body :is(input, textarea)[data-w95bare] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+:root:not(.web95-off) body ::placeholder { color: #808080 !important; -webkit-text-fill-color: #808080 !important; opacity: 1 !important; }
+
+:root:not(.web95-off) body select {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: #ffffff url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4XsWT2w3AIAhFsekgsgmruZlOwihtMME09VXxo+dTOTci6pj5AiOICKe43vvliBBCdnKAkFJaDhEOk/VgO6C0oBBR91AxxmqvOkGrSOitN1t4F/fk4SWqNJKnU5jJ04AvbI/x/4D8kPRjWHAAYP7Owg0nTB2OFJPUcQAAAABJRU5ErkJggg==") no-repeat right 2px top 2px / 16px 16px !important;
+  image-rendering: pixelated;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+              inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+  font-family: var(--w95-ui-font) !important;
+  font-size: 12px !important;
+  min-height: 21px !important;
+  padding: 2px 22px 2px 4px !important;
+}
+
+:root:not(.web95-off) body input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAR0lEQVR4XmNsaGj4z0ACqK+vZ2ABqW9oaCBK2/3798HqmGCq////TxDDAFwTKWBUExTQLyDAKQIU0w8ePCA6qhj/g5ICiQAAnXssVBn/y5sAAAAASUVORK5CYII=") no-repeat 0 0 / 13px 13px !important;
+  image-rendering: pixelated;
+  vertical-align: -2px;
+}
+:root:not(.web95-off) body input[type="checkbox"]:checked {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAbUlEQVR4XpWSSw7AIAgFpem94aZyExpMbBAR2klcGN/gB4GIpP0AEduteSL6pPXeR+6aaREpx+SVMgBgWS4lLyzHU3wgEjbJilbQ+1rC42XCtpOv6OfH15vBkxDeSckEZfwI7TQzp72ygFRlAx6no0FUcpzrywAAAABJRU5ErkJggg==") !important;
+}
+:root:not(.web95-off) body input[type="radio"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 12px !important;
+  height: 12px !important;
+  min-width: 12px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAbElEQVR4XrWR0Q0AIQhD5SZx1G6Km3iBWCNo4v3c+6MpJYCUBIC+SgBkrWdBI4AQwTo0DrMl94xpquqyJT1r3NACm8b0G5wSJnzh/wbntsfxSqpaWmvbGlmbj+Ods6HW6iEi4t7wdoONhEbyAnBpjt7rqhDCAAAAAElFTkSuQmCC") no-repeat 0 0 / 12px 12px !important;
+  image-rendering: pixelated;
+  vertical-align: -1px;
+}
+:root:not(.web95-off) body input[type="radio"]:checked {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAeUlEQVR4XoWR2Q3AIAxDSSdhVG8aNqEKwjQHUt8XsRLnQFoCwPQSAPHxCZgIIFgwDoU72ZxnxjRVXbI5Pd5ua4Gi0d1jrrkbu4QOhsi3o3+TUvBHKfAz33Za3PbwXK+kqm2MUSbK2tmQd84JvXceY+WGbzdYSCSd6gUJKI7krpa3gwAAAABJRU5ErkJggg==") !important;
+}
+
+/* ---------- Win95 scrollbars ---------- */
+/* low specificity, so sites that hide scrollbars on carousels still can */
+:where(:root:not(.web95-off)) ::-webkit-scrollbar,
+:root:not(.web95-off)::-webkit-scrollbar,
+:root:not(.web95-off) body::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+:where(:root:not(.web95-off)) ::-webkit-scrollbar-track,
+:root:not(.web95-off)::-webkit-scrollbar-track,
+:root:not(.web95-off) body::-webkit-scrollbar-track {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGUlEQVR4XmP8/////4MHDzIwHDhwAMT+DwB3uw18EXTkfwAAAABJRU5ErkJggg==") repeat 0 0 / 2px 2px;
+  image-rendering: pixelated;
+}
+:where(:root:not(.web95-off)) ::-webkit-scrollbar-thumb,
+:root:not(.web95-off)::-webkit-scrollbar-thumb,
+:root:not(.web95-off) body::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border: none;
+  border-radius: 0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf,
+              inset -2px -2px #808080, inset 2px 2px #ffffff;
+}
+:where(:root:not(.web95-off)) ::-webkit-scrollbar-corner,
+:root:not(.web95-off)::-webkit-scrollbar-corner { background: #c0c0c0; }
+
+/* arrow buttons: one at each end, like Windows */
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:start:decrement,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:end:increment,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:start:decrement,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:end:increment,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:start:decrement,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:end:increment {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: #c0c0c0;
+  background-size: 16px 16px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:start:decrement,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:start:decrement { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcUlEQVR4XmO8f//+fwYygaKiIgMLSK+CggLJRjQ2NoL1gA0AgYMHD5JsCAgwkaULCdDWAAcHB4IOxOkCmGZChmA1AF0TPkMwDMClGJc4PBph4MCBAwT9Tb9YIAbQNh0QA8CBCMsY5ABGBgYGsrMzCAAA0X4STrnt5+cAAAAASUVORK5CYII="); }
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:end:increment,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:end:increment { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4XsWT2w3AIAhFsekgsgmruZlOwihtMME09VXxo+dTOTci6pj5AiOICKe43vvliBBCdnKAkFJaDhEOk/VgO6C0oBBR91AxxmqvOkGrSOitN1t4F/fk4SWqNJKnU5jJ04AvbI/x/4D8kPRjWHAAYP7Owg0nTB2OFJPUcQAAAABJRU5ErkJggg=="); }
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:start:decrement { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAb0lEQVR4XqWT0Q3AIAgFsekgsomrsZlO4ihtIDHpjzyk939nwFDmnA8lYWa61a21HidExBwLKGOM44hypawPMNBac99wA0h2R4jI20BU3gZ67+7coSVGI+4SIxH4jSgCA4jfAbuFdRgZChGlz1l5Ab3KFsz0lSEUAAAAAElFTkSuQmCC"); }
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:end:increment { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAb0lEQVR4XrWTwQ3AIAgAsekgsImrsRlM4ihtMGnSRwUk6f3voihtjHFBESKC01xE3E4w83RmwFDV7YhxlKwXn4Hee7q7PEE24l4hEwlnEEXCgIi483ADkew+Y0ZeBrLyfx9ph7kLz2JUaABQXmfjBr3KFsxi4F3QAAAAAElFTkSuQmCC"); }
+/* hide the extra double-button pairs Chrome would otherwise add */
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:start:increment,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:end:decrement,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:start:increment,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:end:decrement,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:start:increment,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:end:decrement { display: none; }
+
+/* ---------- classic mouse pointers ---------- */
+:root.web95-cursor:not(.web95-off) {
+  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAATCAYAAACk9eypAAAAcklEQVR4Xp3TUQ6AMAgDUDDe/8oYyNBNKVaX+GWfXcYUETH5sLaRpVEAs8hTKBtodAK2aQEMeoA3VIIOQYBQCyq0oyGr6v2Vz0mXhiLkan6uLY2wJkLTj4YMM3cwtzSH2xYH1JdzoWOFLQj8Xn72y39yAMYVMRQJMxc6AAAAAElFTkSuQmCC") 0 0, default;
+  cursor: -webkit-image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAATCAYAAACk9eypAAAAcklEQVR4Xp3TUQ6AMAgDUDDe/8oYyNBNKVaX+GWfXcYUETH5sLaRpVEAs8hTKBtodAK2aQEMeoA3VIIOQYBQCyq0oyGr6v2Vz0mXhiLkan6uLY2wJkLTj4YMM3cwtzSH2xYH1JdzoWOFLQj8Xn72y39yAMYVMRQJMxc6AAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAmCAYAAADeB1slAAAArElEQVR4XtWV2w6AIAxDh/H/fxkjMIKGcJnrwCY8qdBDZ0pE5NOC6IDsWqg8AEJiR+C9D0s7EzsCljaJPYE2yToCLZL1BF9J9iGQkuxHMEuyL8EoCZzgnK1M51zvk1AqRBReXEfATlPL1dRFMSG4XcQijn1c3jE7fDxnFVk0SewyGHU0KzhBzoDntiFRFnCC+08emmep4AQS91NZwAn+f4Akg1xmr8mq7gW/ogvH2loUlfYaBwAAAABJRU5ErkJggg==") 2x) 0 0, default;
+}
+:root.web95-cursor:not(.web95-off) body :is(a[href], a[href] *, button, button *, [role="button"], [role="button"] *,
+    [role="link"], [role="tab"], label, summary, select, input[type="checkbox"], input[type="radio"],
+    input[type="submit"], input[type="button"]) {
+  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAVCAYAAABPPm7SAAAAjUlEQVR4XtVUWw7AIAijy+5/ZRacGOYL4W9N5s+wKW0j0RxMVD4X12SCmVkO+eWSzAhC+AfB1tDbW7iaSQCsodB7IQ+6dAqhEhznrtCYhWCZu8ovhXh7MeCzwmqoh50TAgDNkzBUQSM5VZFKwfMgtUqoBxbVN/QEYRVpBTsTXRUq31Y5jVWD3KdMCijHA8qVNhWsgWu2AAAAAElFTkSuQmCC") 5 0, pointer !important;
+  cursor: -webkit-image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAVCAYAAABPPm7SAAAAjUlEQVR4XtVUWw7AIAijy+5/ZRacGOYL4W9N5s+wKW0j0RxMVD4X12SCmVkO+eWSzAhC+AfB1tDbW7iaSQCsodB7IQ+6dAqhEhznrtCYhWCZu8ovhXh7MeCzwmqoh50TAgDNkzBUQSM5VZFKwfMgtUqoBxbVN/QEYRVpBTsTXRUq31Y5jVWD3KdMCijHA8qVNhWsgWu2AAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAqCAYAAADS4VmSAAAAy0lEQVR4Xu2Y0Q6AIAgAo/X/v2zTshWDxGFCG/echgeiBYuchB4F+VCedcQkGiSrKCtP6SkA4BoqmYPF3EAEEAbCwKZpIieqDmmeArUBokNiIxWyY/7fAIfATDHiyoCqmqVUMwBHrbgwwJ33XDUXcI6vpoDuDS1cGCC55aq1CBGcGXMDOYC8RMh3vNs9bxrmBqgEk7tiNNW2uYEI4G2Tf1oLbmpAfSPqBX9Tui7CKR3StYEpmBvoOexVfYH7o2JuIALoroEBPN5pnoId2hAxY2gfkm0AAAAASUVORK5CYII=") 2x) 5 0, pointer !important;
+}

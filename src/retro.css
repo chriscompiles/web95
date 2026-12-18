@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Web95 — reskin stylesheet
+   Everything is scoped to :root:not(.web95-off) so it applies instantly at
+   page load and switches off the moment content.js adds .web95-off.
+   {{PLACEHOLDERS}} are filled in by build.py.
+   ========================================================================== */
+
+/* ---------- page canvas ---------- */
+:root:not(.web95-off) {
+  color-scheme: light !important;
+  scrollbar-color: auto !important;
+  scrollbar-width: auto !important;
+  --w95-page: #c0c0c0;
+  --w95-ui-font: "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", Tahoma, "Liberation Sans", Arial, sans-serif;
+  --w95-body-font: "Times New Roman", Times, "Liberation Serif", serif;
+  --w95-mono-font: "Courier New", Courier, "Liberation Mono", monospace;
+}
+:root.web95-white:not(.web95-off) { --w95-page: #ffffff; }
+
+:root:not(.web95-off),
+:root:not(.web95-off) body {
+  background: var(--w95-page) !important;
+}
+
+/* ---------- room for the browser frame ---------- */
+:root.web95-frame:not(.web95-off) {
+  margin-top: 114px !important;
+  margin-bottom: 22px !important;
+  scroll-padding-top: 114px !important;
+  scroll-padding-bottom: 22px !important;
+}
+:root.web95-frame.web95-compact:not(.web95-off) {
+  margin-top: 50px !important;
+  scroll-padding-top: 50px !important;
+}
+/* app-style pages that lock html/body to the viewport */
+:root.web95-frame.web95-app:not(.web95-off) {
+  height: calc(100% - 136px) !important;
+  min-height: 0 !important;
+}
+:root.web95-frame.web95-compact.web95-app:not(.web95-off) {
+  height: calc(100% - 72px) !important;
+}
+
+/* ---------- flatten the modern look ---------- */
+:root:not(.web95-off) body :where(*:not(web95-frame)) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  letter-spacing: normal !important;
+}
+/* black text everywhere; SVG icons and logos keep their own colours */
+:root:not(.web95-off) body :where(*:not(web95-frame, svg, svg *)) {
+  color: #000 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+:root:not(.web95-off) body svg[data-w95ink] { color: #000 !important; }
+
+/* body text in Times, except icon fonts and code */
+:root:not(.web95-off) body :where(*:not(web95-frame, i, svg, svg *, code, pre, kbd, samp, tt,
+    [class*="icon" i], [class*="material" i], [class*="symbol" i], [class*="glyph" i],
+    [class^="fa-"], [class*=" fa-"], .fa, .fas, .far, .fab, .fal, .fa-solid, .fa-regular, .fa-brands, [data-icon], [aria-hidden="true"])) {
+  font-family: var(--w95-body-font) !important;
+}
+:root:not(.web95-off) body :where(code, pre, kbd, samp, tt, code *, pre *) {
+  font-family: var(--w95-mono-font) !important;
+}
+
+/* JS-mapped backgrounds (see content.js) */
+:root:not(.web95-off) [data-w95bg="page"] { background-color: var(--w95-page) !important; }
+:root:not(.web95-off) [data-w95grad] { background-image: none !important; }
+:root:not(.web95-off) [data-w95grad-b]::before { background-image: none !important; }
+:root:not(.web95-off) [data-w95grad-a]::after { background-image: none !important; }
+{{WEBSAFE_RULES}}
+
+/* wrapper-style search boxes: the wrapper becomes one sunken white field */
+:root:not(.web95-off) body [data-w95field] {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+              inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+}
+
+/* ---------- hyperlinks, 1996 style ---------- */
+:root:not(.web95-off) body a[href] {
+  text-decoration: underline !important;
+}
+:root:not(.web95-off) body a:link:not([data-w95imglink]) { color: #0000ee !important; }
+:root:not(.web95-off) body a:visited:not([data-w95imglink]) { color: #551a8b !important; }
+:root:not(.web95-off) body a:link:not([data-w95imglink]):active,
+:root:not(.web95-off) body a:visited:not([data-w95imglink]):active { color: #ff0000 !important; }
+:root:not(.web95-off) body a[href] :where(*:not(svg, svg *)) { color: inherit !important; }
+:root:not(.web95-off) body a[href]:focus-visible { outline: 1px dotted #000 !important; }
+
+/* ---------- headings & rules ---------- */
+:root:not(.web95-off) body hr {
+  border: none !important;
+  border-top: 1px solid #808080 !important;
+  border-bottom: 1px solid #ffffff !important;
+  height: 0 !important;
+  background: none !important;
+}
+
+:root:not(.web95-off) ::selection {
+  background: #000080 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ---------- push buttons ---------- */
+:root:not(.web95-off) body :is(button, input[type="button"], input[type="submit"], input[type="reset"]) {
+  background: #c0c0c0 !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff,
+              inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  font-family: var(--w95-ui-font) !important;
+  font-size: 12px !important;
+  -webkit-font-smoothing: none !important;
+  text-decoration: none !important;
+}
+:root:not(.web95-off) body :is(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a,
+              inset -2px -2px #dfdfdf, inset 2px 2px #808080 !important;
+}
+:root:not(.web95-off) body :is(button, input[type="button"], input[type="submit"], input[type="reset"]):focus-visible {
+  outline: 1px dotted #000 !important;
+  outline-offset: -4px !important;
+}
+:root:not(.web95-off) body :is(button, input[type="button"], input[type="submit"], input[type="reset"]):disabled {
+  color: #808080 !important;
+  text-shadow: 1px 1px 0 #ffffff !important;
+}
+/* text inside buttons uses the UI font too */
+:root:not(.web95-off) body button :where(*:not(svg, svg *, i, [class*="icon" i], [class*="material" i], [class*="symbol" i])) {
+  font-family: var(--w95-ui-font) !important;
+}
+
+/* ---------- text fields ---------- */
+:root:not(.web95-off) body :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"],
+    input[type="password"], input[type="url"], input[type="tel"], input[type="number"], input[type="date"],
+    input[type="datetime-local"], input[type="time"], input[type="month"], input[type="week"], textarea) {
+  background: #ffffff !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+              inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+  font-family: var(--w95-ui-font) !important;
+  font-size: 12px !important;
+  -webkit-font-smoothing: none !important;
+  cursor: text !important;
+  outline: none !important;
+}
+/* the bare input inside a wrapper-style search box */
+:root:not(.web95-off) body :is(input, textarea)[data-w95bare] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+:root:not(.web95-off) body ::placeholder { color: #808080 !important; -webkit-text-fill-color: #808080 !important; opacity: 1 !important; }
+
+:root:not(.web95-off) body select {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: #ffffff url("{{BTN_DOWN}}") no-repeat right 2px top 2px / 16px 16px !important;
+  image-rendering: pixelated;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+              inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+  font-family: var(--w95-ui-font) !important;
+  font-size: 12px !important;
+  min-height: 21px !important;
+  padding: 2px 22px 2px 4px !important;
+}
+
+:root:not(.web95-off) body input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: url("{{CHECK_OFF}}") no-repeat 0 0 / 13px 13px !important;
+  image-rendering: pixelated;
+  vertical-align: -2px;
+}
+:root:not(.web95-off) body input[type="checkbox"]:checked {
+  background-image: url("{{CHECK_ON}}") !important;
+}
+:root:not(.web95-off) body input[type="radio"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 12px !important;
+  height: 12px !important;
+  min-width: 12px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: url("{{RADIO_OFF}}") no-repeat 0 0 / 12px 12px !important;
+  image-rendering: pixelated;
+  vertical-align: -1px;
+}
+:root:not(.web95-off) body input[type="radio"]:checked {
+  background-image: url("{{RADIO_ON}}") !important;
+}
+
+/* ---------- Win95 scrollbars ---------- */
+/* low specificity, so sites that hide scrollbars on carousels still can */
+:where(:root:not(.web95-off)) ::-webkit-scrollbar,
+:root:not(.web95-off)::-webkit-scrollbar,
+:root:not(.web95-off) body::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+:where(:root:not(.web95-off)) ::-webkit-scrollbar-track,
+:root:not(.web95-off)::-webkit-scrollbar-track,
+:root:not(.web95-off) body::-webkit-scrollbar-track {
+  background: url("{{DITHER}}") repeat 0 0 / 2px 2px;
+  image-rendering: pixelated;
+}
+:where(:root:not(.web95-off)) ::-webkit-scrollbar-thumb,
+:root:not(.web95-off)::-webkit-scrollbar-thumb,
+:root:not(.web95-off) body::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border: none;
+  border-radius: 0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf,
+              inset -2px -2px #808080, inset 2px 2px #ffffff;
+}
+:where(:root:not(.web95-off)) ::-webkit-scrollbar-corner,
+:root:not(.web95-off)::-webkit-scrollbar-corner { background: #c0c0c0; }
+
+/* arrow buttons: one at each end, like Windows */
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:start:decrement,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:end:increment,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:start:decrement,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:end:increment,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:start:decrement,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:end:increment {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: #c0c0c0;
+  background-size: 16px 16px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:start:decrement,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:start:decrement { background-image: url("{{BTN_UP}}"); }
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:end:increment,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:end:increment { background-image: url("{{BTN_DOWN}}"); }
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:start:decrement { background-image: url("{{BTN_LEFT}}"); }
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:end:increment { background-image: url("{{BTN_RIGHT}}"); }
+/* hide the extra double-button pairs Chrome would otherwise add */
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:start:increment,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:vertical:end:decrement,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:start:increment,
+:where(:root:not(.web95-off) *)::-webkit-scrollbar-button:horizontal:end:decrement,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:start:increment,
+:root:not(.web95-off)::-webkit-scrollbar-button:vertical:end:decrement { display: none; }
+
+/* ---------- classic mouse pointers ---------- */
+:root.web95-cursor:not(.web95-off) {
+  cursor: url("{{ARROW}}") 0 0, default;
+  cursor: -webkit-image-set(url("{{ARROW}}") 1x, url("{{ARROW2X}}") 2x) 0 0, default;
+}
+:root.web95-cursor:not(.web95-off) body :is(a[href], a[href] *, button, button *, [role="button"], [role="button"] *,
+    [role="link"], [role="tab"], label, summary, select, input[type="checkbox"], input[type="radio"],
+    input[type="submit"], input[type="button"]) {
+  cursor: url("{{HAND}}") 5 0, pointer !important;
+  cursor: -webkit-image-set(url("{{HAND}}") 1x, url("{{HAND2X}}") 2x) 5 0, pointer !important;
+}

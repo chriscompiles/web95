@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Maps — test</title><style>
+html,body{height:100%;margin:0;overflow:hidden;font-family:Roboto,Arial,sans-serif}
+#app{position:absolute;inset:0}
+#map{position:absolute;inset:0;background:#d4ecd0 repeating-linear-gradient(45deg,transparent 0 40px,rgba(255,255,255,.5) 40px 42px)}
+#map .town{position:absolute;font-size:14px;color:#333}
+#rail{position:absolute;top:0;bottom:0;left:0;width:72px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:12px}
+#rail div{font-size:11px;text-align:center}
+#rail svg{width:24px;height:24px;display:block;margin:0 auto 4px}
+#search{position:absolute;top:12px;left:88px;width:400px;height:48px;background:#fff;border-radius:24px;box-shadow:0 2px 6px rgba(0,0,0,.3);display:flex;align-items:center;padding:0 8px 0 18px}
+#search input{flex:1;border:0;outline:0;background:transparent;font-size:15px}
+#search button{border:0;background:none;width:40px;height:40px;border-radius:50%}
+#zoom{position:absolute;right:12px;bottom:24px;display:flex;flex-direction:column;gap:2px}
+#zoom button{width:40px;height:40px;background:#fff;border:0;border-radius:8px;font-size:20px}
+#layers{position:absolute;left:90px;bottom:0;background:#fff;padding:8px 12px;border-radius:8px 8px 0 0;font-size:12px}
+</style></head><body>
+<div id="app">
+  <div id="map"><span class="town" style="left:620px;top:300px">Saffron Walden</span><span class="town" style="left:420px;top:520px">Newport</span><span class="town" style="left:900px;top:200px">Ashdon</span></div>
+  <div id="rail">
+    <div id="menu"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>Menu</div>
+    <div><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#000" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#000" stroke-width="2" fill="none"/></svg>Recents</div>
+  </div>
+  <div id="search"><input placeholder="Search Google Maps"><button aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="10" cy="10" r="6" fill="none" stroke="#555" stroke-width="2"/><path d="m15 15 5 5" stroke="#555" stroke-width="2"/></svg></button></div>
+  <div id="zoom"><button>+</button><button>−</button></div>
+  <div id="layers">Layers</div>
+</div>
+</body></html>

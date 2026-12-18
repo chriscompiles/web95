@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>BBC-style header — test</title><style>
+body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#fff}
+header{display:flex;align-items:center;gap:40px;padding:12px 120px;border-bottom:1px solid #ddd}
+.brand{color:#000;display:inline-flex}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+nav{display:flex;gap:26px}
+nav a{display:flex;gap:6px;align-items:center;color:#000;text-decoration:none;font-weight:bold;font-size:14px}
+nav svg{width:16px;height:16px}
+.darkicon{color:#fff}
+.hero{position:relative;height:520px;background:#123 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23345'/%3E%3C/svg%3E")}
+.overlayhdr{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:20px;padding:0 24px;background:rgba(0,0,0,.6);color:#fff}
+.tip{position:absolute;top:1500px;left:200px;background:#ffc;padding:6px;border:1px solid #cc9}
+</style></head><body>
+<div class="overlayhdr" id="ohdr"><b>Overlay header (absolute, top:0)</b> <a href="#o1" style="color:#fff">Menu link</a></div>
+<header style="margin-top:56px">
+  <a class="brand" href="https://www.bbc.co.uk/" id="logo"><svg width="114" height="32" viewBox="0 0 114 32" fill="currentColor"><rect width="32" height="32"/><rect x="41" width="32" height="32"/><rect x="82" width="32" height="32"/><text x="9" y="24" font-size="22" font-weight="bold" fill="#fff" font-family="Arial">B</text><text x="50" y="24" font-size="22" font-weight="bold" fill="#fff" font-family="Arial">B</text><text x="91" y="24" font-size="22" font-weight="bold" fill="#fff" font-family="Arial">C</text></svg><span class="vh">BBC Homepage</span></a>
+  <nav>
+    <a href="#news" id="newslink"><svg viewBox="0 0 16 16"><rect width="16" height="16" fill="#e00"/></svg>News</a>
+    <a href="#sport"><svg viewBox="0 0 16 16"><rect width="16" height="16" fill="#fd0"/></svg>Sport</a>
+    <a href="#weather"><svg viewBox="0 0 16 16" class="darkicon" fill="currentColor"><circle cx="8" cy="8" r="6"/></svg>Weather</a>
+  </nav>
+</header>
+<div class="hero"></div>
+<div class="tip" id="tip">Tooltip deep in the page (absolute, top:1500px)</div>
+<div style="height:1600px"></div>
+</body></html>

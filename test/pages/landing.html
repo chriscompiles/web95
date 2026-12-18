@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumen — Ship faster with AI-powered workflows</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, "DM Sans", system-ui, sans-serif; color: #0f172a; background: #fff; letter-spacing: -0.01em; }
+  header { position: fixed; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 28px;
+           padding: 0 40px; background: rgba(255,255,255,.8); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; z-index: 50; }
+  .logo { font-weight: 800; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+  .logo i { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg,#6366f1,#ec4899); display: inline-block; }
+  nav a { color: #475569; text-decoration: none; font-size: 15px; margin-right: 22px; }
+  .spacer { flex: 1; }
+  .btn { border: none; border-radius: 999px; padding: 10px 20px; font-weight: 600; font-size: 15px; cursor: pointer; }
+  .btn-primary { background: linear-gradient(135deg,#6366f1,#8b5cf6); color: white; box-shadow: 0 8px 24px rgba(99,102,241,.35); }
+  .btn-ghost { background: #f1f5f9; color: #0f172a; }
+  .hero { padding: 150px 40px 90px; background: radial-gradient(circle at 30% 20%, #312e81, #0f172a 60%); color: #fff; text-align: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #c7d2fe; padding: 6px 14px; border-radius: 999px; font-size: 13px; }
+  .hero h1 { font-size: 60px; line-height: 1.05; margin: 22px auto 18px; max-width: 820px; letter-spacing: -0.04em; font-weight: 800;
+             background: linear-gradient(90deg,#fff,#a5b4fc); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { font-size: 20px; color: #cbd5e1; max-width: 620px; margin: 0 auto 32px; }
+  .signup { display: flex; gap: 10px; justify-content: center; }
+  .signup input { width: 300px; padding: 12px 18px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 15px; }
+  .logos { display: flex; gap: 48px; justify-content: center; padding: 34px; color: #94a3b8; font-weight: 700; font-size: 18px; border-bottom: 1px solid #f1f5f9; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 70px 40px; max-width: 1180px; margin: auto; }
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; background: #eef2ff; display: grid; place-items: center; color: #6366f1; font-size: 22px; margin-bottom: 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0 0 14px; color: #64748b; line-height: 1.55; }
+  .card a { color: #6366f1; font-weight: 600; text-decoration: none; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #16a34a; background: #dcfce7; padding: 4px 10px; border-radius: 999px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+  .toggle { width: 40px; height: 22px; border-radius: 999px; background: #6366f1; position: relative; display: inline-block; vertical-align: middle; }
+  .toggle::after { content: ""; position: absolute; top: 3px; left: 21px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .pricing { background: #0f172a; color: #e2e8f0; padding: 70px 40px; }
+  .pricing h2 { text-align: center; font-size: 38px; margin: 0 0 30px; }
+  .plans { display: flex; gap: 22px; justify-content: center; }
+  .plan { background: #1e293b; border-radius: 20px; padding: 26px; width: 280px; border: 1px solid #334155; }
+  .plan.pop { background: linear-gradient(160deg,#4f46e5,#7c3aed); border: none; }
+  .plan .price { font-size: 40px; font-weight: 800; margin: 10px 0; }
+  .plan ul { padding-left: 18px; color: #cbd5e1; line-height: 1.8; }
+  footer { background: #020617; color: #64748b; padding: 40px; display: flex; gap: 40px; }
+  footer a { color: #94a3b8; text-decoration: none; display: block; line-height: 2; }
+  .chat { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: #6366f1; color: white;
+          display: grid; place-items: center; font-size: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.25); z-index: 60; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i>Lumen</div>
+  <nav><a href="#product">Product</a><a href="#pricing">Pricing</a><a href="#docs">Docs</a><a href="https://example.com/blog">Blog</a></nav>
+  <div class="spacer"></div>
+  <a href="#login" style="color:#475569;text-decoration:none">Log in</a>
+  <button class="btn btn-primary">Start free trial</button>
+</header>
+
+<section class="hero">
+  <span class="pill">✨ New: Lumen Agents are here</span>
+  <h1>Ship faster with AI-powered workflows</h1>
+  <p>Automate the busywork, connect every tool your team uses, and get back to building what matters.</p>
+  <div class="signup">
+    <input type="email" placeholder="you@company.com">
+    <button class="btn btn-primary">Get started</button>
+    <button class="btn btn-ghost">Book a demo</button>
+  </div>
+</section>
+
+<div class="logos"><span>ACME</span><span>Globex</span><span>Initech</span><span>Umbrella</span><span>Hooli</span></div>
+
+<section class="features" id="product">
+  <div class="card"><div class="ic">⚡</div><h3>Instant automations</h3><p>Describe what you want in plain English and Lumen builds the workflow for you.</p><a href="#a">Learn more →</a></div>
+  <div class="card"><div class="ic">🔗</div><h3>300+ integrations</h3><p>Slack, GitHub, Salesforce, Notion and everything in between, ready in one click.</p><a href="#b">See integrations →</a></div>
+  <div class="card"><div class="ic">🔒</div><h3>Enterprise-grade security</h3><p>SOC 2 Type II, SSO, audit logs and data residency for regulated teams.</p>
+    <span class="status"><span class="dot"></span>All systems operational</span></div>
+  <div class="card"><div class="ic">📊</div><h3>Real-time analytics</h3><p>Dashboards that update as your workflows run. Spot bottlenecks before they bite.</p><label>Live mode <span class="toggle"></span></label></div>
+  <div class="card"><div class="ic">🤝</div><h3>Built for teams</h3><p>Comments, approvals and version history so everyone stays in the loop.</p>
+    <label><input type="checkbox" checked> Email me product updates</label></div>
+  <div class="card"><div class="ic">🌍</div><h3>Global edge network</h3><p>Runs close to your users in 35 regions with 99.99% uptime.</p>
+    <select><option>Europe (London)</option><option>US East</option></select></div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Simple, transparent pricing</h2>
+  <div class="plans">
+    <div class="plan"><b>Starter</b><div class="price">$0</div><ul><li>1,000 runs / month</li><li>5 integrations</li><li>Community support</li></ul><button class="btn btn-ghost">Choose Starter</button></div>
+    <div class="plan pop"><b>Pro</b><div class="price">$29</div><ul><li>Unlimited runs</li><li>All integrations</li><li>Priority support</li></ul><button class="btn btn-ghost">Choose Pro</button></div>
+    <div class="plan"><b>Enterprise</b><div class="price">Custom</div><ul><li>SSO &amp; SCIM</li><li>Dedicated CSM</li><li>99.99% SLA</li></ul><button class="btn btn-ghost">Contact sales</button></div>
+  </div>
+</section>
+
+<footer>
+  <div><b style="color:#fff">Lumen</b><p>© 2026 Lumen Labs Inc.</p></div>
+  <div><a href="#x">Careers</a><a href="#y">Security</a><a href="#z">Status</a></div>
+  <div><a href="#p">Privacy</a><a href="#t">Terms</a><a href="#c">Cookies</a></div>
+</footer>
+<div class="chat">💬</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>Home / Chirp</title>
+<style>
+  * { box-sizing: border-box; }
+  html { background: #000; }
+  body { margin: 0; background: #000; color: #e7e9ea; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; }
+  .layout { display: flex; justify-content: center; }
+  .left { width: 260px; position: relative; }
+  .left .inner { position: fixed; top: 0; height: 100vh; width: 260px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .navitem { display: flex; gap: 16px; align-items: center; padding: 12px; border-radius: 999px; font-size: 20px; color: #e7e9ea; text-decoration: none; }
+  .navitem:hover { background: #181818; }
+  .navitem svg { width: 26px; height: 26px; fill: currentColor; }
+  .post-btn { margin-top: 12px; background: #1d9bf0; color: #fff; border: none; border-radius: 999px; padding: 15px; font-size: 17px; font-weight: 700; }
+  main { width: 600px; border-left: 1px solid #2f3336; border-right: 1px solid #2f3336; min-height: 200vh; }
+  .sticky { position: sticky; top: 0; background: rgba(0,0,0,.65); backdrop-filter: blur(12px); border-bottom: 1px solid #2f3336; z-index: 5; }
+  .tabs { display: flex; }
+  .tabs div { flex: 1; text-align: center; padding: 16px; font-weight: 600; color: #71767b; }
+  .tabs div.on { color: #e7e9ea; box-shadow: inset 0 -4px #1d9bf0; }
+  .compose { display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #2f3336; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; background: linear-gradient(135deg,#f59e0b,#ef4444); }
+  .compose .box { flex: 1; font-size: 20px; color: #71767b; padding-top: 6px; }
+  .compose button { background: #1d9bf0; color: #fff; border: none; border-radius: 999px; padding: 8px 16px; font-weight: 700; opacity: .5; }
+  .post { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #2f3336; }
+  .post .name { font-weight: 700; } .post .handle { color: #71767b; }
+  .post p { margin: 4px 0 10px; line-height: 1.4; }
+  .post .media { height: 220px; border-radius: 16px; border: 1px solid #2f3336; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220'%3E%3Crect width='400' height='220' fill='%23334'/%3E%3Ccircle cx='300' cy='70' r='40' fill='%23fc6'/%3E%3Cpath d='M0 220 L120 90 L220 180 L300 120 L400 220Z' fill='%23264'/%3E%3C/svg%3E") center/cover; margin-bottom: 10px; }
+  .actions { display: flex; justify-content: space-between; max-width: 420px; color: #71767b; font-size: 13px; }
+  .actions [role=button] { display: flex; align-items: center; gap: 6px; }
+  .actions svg { width: 18px; height: 18px; fill: currentColor; }
+  .right { width: 350px; padding: 8px 24px; }
+  .search { width: 100%; padding: 12px 20px; border-radius: 999px; border: 1px solid transparent; background: #202327; color: #e7e9ea; font-size: 15px; }
+  .panel { background: #16181c; border-radius: 16px; margin-top: 16px; overflow: hidden; }
+  .panel h2 { font-size: 20px; margin: 0; padding: 12px 16px; }
+  .trend { padding: 12px 16px; } .trend small { color: #71767b; display: block; } .trend b { display: block; }
+  .badge { background: #1d9bf0; color: #fff; border-radius: 999px; font-size: 11px; padding: 1px 6px; margin-left: 6px; }
+  .follow { background: #eff3f4; color: #0f1419; border: none; border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="left"><div class="inner">
+    <a class="navitem" href="#home"><svg viewBox="0 0 24 24"><path d="M12 2 2 10h3v10h5v-6h4v6h5V10h3z"/></svg>Home</a>
+    <a class="navitem" href="#explore"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.5"/></svg>Explore</a>
+    <a class="navitem" href="#notifications"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V3a2 2 0 0 0-4 0v1.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>Notifications<span class="badge">3</span></a>
+    <a class="navitem" href="#messages"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7z"/></svg>Messages</a>
+    <a class="navitem" href="#profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 21a9 9 0 0 1 18 0z"/></svg>Profile</a>
+    <button class="post-btn">Post</button>
+  </div></div>
+
+  <main>
+    <div class="sticky"><div class="tabs"><div class="on">For you</div><div>Following</div></div></div>
+    <div class="compose"><div class="avatar"></div><div class="box">What is happening?!</div><button>Post</button></div>
+
+    <div class="post"><div class="avatar" style="background:linear-gradient(135deg,#22c55e,#0ea5e9)"></div><div>
+      <span class="name">Retro Computing</span> <span class="handle">@retrocomputing · 2h</span>
+      <p>What was your first search engine? 🔍 AltaVista, Ask Jeeves, Lycos, Excite... drop it below 👇</p>
+      <div class="actions">
+        <div role="button"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg>1.2K</div>
+        <div role="button"><svg viewBox="0 0 24 24"><path d="M7 7h10v4l5-5-5-5v4H5v6h2zm10 10H7v-4l-5 5 5 5v-4h12v-6h-2z"/></svg>842</div>
+        <div role="button"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5a5 5 0 0 1 7-7L12 7l1.5-1.5a5 5 0 0 1 7 7z"/></svg>9.4K</div>
+        <div role="button"><svg viewBox="0 0 24 24"><path d="M3 20h18v2H3zM5 10h3v8H5zm5-6h3v14h-3zm5 4h3v10h-3z"/></svg>310K</div>
+      </div></div></div>
+
+    <div class="post"><div class="avatar" style="background:linear-gradient(135deg,#a855f7,#ec4899)"></div><div>
+      <span class="name">Pixel Archive</span> <span class="handle">@pixelarchive · 5h</span>
+      <p>Found my old Windows 95 desktop backup. The teal wallpaper hits different in 2026.</p>
+      <div class="media"></div>
+      <div class="actions">
+        <div role="button"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg>88</div>
+        <div role="button"><svg viewBox="0 0 24 24"><path d="M7 7h10v4l5-5-5-5v4H5v6h2zm10 10H7v-4l-5 5 5 5v-4h12v-6h-2z"/></svg>120</div>
+        <div role="button"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5a5 5 0 0 1 7-7L12 7l1.5-1.5a5 5 0 0 1 7 7z"/></svg>2.1K</div>
+        <div role="button"><svg viewBox="0 0 24 24"><path d="M3 20h18v2H3zM5 10h3v8H5zm5-6h3v14h-3zm5 4h3v10h-3z"/></svg>44K</div>
+      </div></div></div>
+
+    <div class="post"><div class="avatar"></div><div>
+      <span class="name">Dial-Up Diaries</span> <span class="handle">@dialup · 8h</span>
+      <p>Reminder that <a href="https://www.spacejam.com/1996/" style="color:#1d9bf0;text-decoration:none">spacejam.com/1996</a> is still online, exactly as it was.</p>
+    </div></div>
+  </main>
+
+  <aside class="right">
+    <input class="search" placeholder="Search">
+    <div class="panel"><h2>What's happening</h2>
+      <div class="trend"><small>Technology · Trending</small><b>#Windows95</b><small>12.4K posts</small></div>
+      <div class="trend"><small>Trending in United Kingdom</small><b>Napster</b><small>3,210 posts</small></div>
+      <div class="trend"><small>Nostalgia · Trending</small><b>MSN Messenger</b><small>8,877 posts</small></div>
+    </div>
+    <div class="panel"><h2>Who to follow</h2>
+      <div class="trend" style="display:flex;align-items:center;gap:10px"><div class="avatar"></div><div style="flex:1"><b>GeoCities Fan</b><small>@geocities</small></div><button class="follow">Follow</button></div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

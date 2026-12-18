@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Web95",
+  "version": "0.2.0",
+  "description": "Browse the modern web like it's 1995: Windows 95 controls, blue underlined links, grey pages and a retro browser window.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Web95",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "popup/popup.html",
+    "open_in_tab": false
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "search",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ],
+      "css": [
+        "content/retro.css"
+      ],
+      "js": [
+        "content/assets.js",
+        "content/frame.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-web95": {
+      "suggested_key": {
+        "default": "Alt+Shift+9"
+      },
+      "description": "Switch Web95 on or off"
+    }
+  }
+}
