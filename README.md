@@ -33,15 +33,15 @@ The settings window:
 
 ## Install
 
-1. Click the green **Code** button above, choose **Download ZIP**, and unzip it somewhere you'll keep it.
+1. Download **`web95-v0.2.0.zip`** from the [latest release](../../releases/latest) and unzip it somewhere you'll keep it.
 2. In Chrome, go to `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the **`extension`** folder inside the unzipped download.
+3. Click **Load unpacked** and choose the unzipped **`web95`** folder.
 4. Pin Web95 from the puzzle-piece menu and open any website.
 
-Works in Chrome, Edge, Brave, Arc and other Chromium browsers. If there's a zip on the
-[Releases](../../releases) page, that works too: it contains just the extension, in a folder called `web95`.
+Works in Chrome, Edge, Brave, Arc and other Chromium browsers.
+Prefer the source? Clone the repo (or **Code › Download ZIP**) and choose the `extension` folder in step 3.
 
-**Updating:** download again, replace the old folder's files, then click ↻ on the Web95 card in
+**Updating:** download the new release, replace the old folder's files, then click ↻ on the Web95 card in
 `chrome://extensions`. Your settings are kept.
 
 ## What it does

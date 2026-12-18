@@ -5,7 +5,7 @@ but gives it a classic Windows 95 look.
 
 ## Install (2 minutes, on a laptop or desktop)
 
-1. Unzip `web95-extension.zip` somewhere you'll keep it (e.g. Documents/web95).
+1. Unzip the Web95 zip somewhere you'll keep it (e.g. Documents/web95).
 2. In Chrome, go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the unzipped `web95` folder (the one with `manifest.json` in it).
