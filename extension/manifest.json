@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Web95",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Browse the modern web like it's 1995: Windows 95-style controls, blue underlined links, a retro browser window, GeoCities mode and dial-up pictures.",
   "icons": {
     "16": "icons/icon16.png",

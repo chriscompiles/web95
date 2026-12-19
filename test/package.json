@@ -7,7 +7,9 @@
     "interact": "node interact.mjs",
     "v2": "node v2.mjs",
     "perf": "node heavy.mjs",
-    "v3": "node v3.mjs"
+    "v3": "node v3.mjs",
+    "xlike": "node xlike.mjs",
+    "restyle": "node restyle-speed.mjs"
   },
   "keywords": [],
   "author": "",

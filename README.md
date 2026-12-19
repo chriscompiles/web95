@@ -147,6 +147,8 @@ npm run shots                       # before/after screenshots into ../preview
 npm run interact                    # status bar, compact mode, on/off, per-site
 npm run v2                          # Maps-, Google- and BBC-style layouts
 npm run v3                          # GeoCities mode, dial-up pictures, address-rewriting apps
+npm run xlike                       # a busy, late-theming, X-style app gets flattened
+npm run restyle                     # how long 4,000 new dark posts take to restyle
 npm run perf                        # long-task timing on a 76,000-element page
 ```
 
@@ -154,6 +156,9 @@ All artwork is original pixel art drawn for this project. The bevel styling was 
 [98.css](https://github.com/jdan/98.css).
 
 ## Changelog
+
+**0.3.1**
+- Fixed: on sites that build their page after it loads (X and most web apps), new content wasn't restyled, so dark-mode panels stayed black with invisible text. Web95 now keeps watching for new content and for elements that change colour later (late themes, hover states).
 
 **0.3.0**
 - GeoCities mode: starfield or blue-sky tiles, Comic Sans headings, rainbow dividers, sparkly mouse trail, under-construction sign, per-site hit counter and a scrolling status-bar message

@@ -1,4 +1,4 @@
-# Web95 — v0.3
+# Web95 — v0.3.1
 
 Browse the modern web like it's 1995. A Chrome extension that keeps every site working
 but gives it a classic Windows 95 look.
@@ -53,6 +53,9 @@ To update later, replace the folder's files and click the ↻ reload icon on the
 - Hover colours that a site changes on the fly aren't always flattened.
 
 ## Changelog
+
+**0.3.1**
+- Fixed dark panels staying black on X and other web apps that build the page after it loads
 
 **0.3**
 - GeoCities mode and dial-up pictures, with a new Effects tab in settings

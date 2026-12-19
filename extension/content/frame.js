@@ -288,7 +288,7 @@ u { text-decoration: underline; }
   <div class="body">
     <img src="${A.app}" alt="">
     <div>
-      <p><b>Web95</b> &nbsp;Version 0.3</p>
+      <p><b>Web95</b> &nbsp;Version 0.3.1</p>
       <p>Browse the modern web like it's 1995. All of today's websites, none of today's rounded corners.</p>
       <p>Alt+Shift+9 switches Web95 on and off.<br>Go &gt; This Site in 1996 opens the Wayback Machine.<br>View &gt; GeoCities Mode for the full homepage experience.</p>
     </div>

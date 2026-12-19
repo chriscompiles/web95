@@ -73,7 +73,9 @@
   // dark or neutral surfaces become the page colour, colourful ones snap to web-safe.
   const Painter = (() => {
     let seen = new WeakSet();
-    let queue = [], walker = null, scheduled = false, running = false, observer = null;
+    let queue = [], walker = null, scheduled = false, running = false;
+    let childObserver = null, themeObserver = null, styleObserver = null;
+    let rechecks = new Set(); // elements whose class/style changed after we looked at them
 
     const TEXT_TYPES = new Set(["", "text", "search", "email", "password", "url", "tel", "number"]);
     const isGrad = bi => bi && bi !== "none" && bi.includes("gradient(") && !bi.includes("url(");
@@ -168,6 +170,14 @@
       scheduled = false;
       if (!running) return;
       const end = performance.now() + 10;
+      // elements that changed colour after load (e.g. a theme applied late, or hover states)
+      for (const el of rechecks) {
+        if (performance.now() >= end) break;
+        rechecks.delete(el);
+        if (!el.isConnected || el.hasAttribute("data-w95bg")) continue;
+        seen.delete(el);
+        paint(el);
+      }
       while (performance.now() < end) {
         if (!walker) {
           const next = queue.shift();
@@ -180,7 +190,7 @@
         if (!el) { walker = null; continue; }
         paint(el);
       }
-      if (walker || queue.length) schedule();
+      if (walker || queue.length || rechecks.size) schedule();
       else Pinned.refresh();
     }
     function schedule() {
@@ -190,12 +200,25 @@
     }
     function enqueue(node) { queue.push(node); schedule(); }
 
-    function onMutations(list) {
+    function onChildren(list) {
       Pinned.markDirty();
+      for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1) enqueue(n);
+    }
+    function onStyleChange(list) {
+      let added = false;
       for (const m of list) {
-        if (m.type === "childList") {
-          for (const n of m.addedNodes) if (n.nodeType === 1) enqueue(n);
-        } else if (m.type === "attributes") {
+        const el = m.target;
+        if (el.nodeType === 1 && !el.tagName.startsWith("WEB95-") && seen.has(el) && !el.hasAttribute("data-w95bg")) {
+          rechecks.add(el);
+          added = true;
+        }
+      }
+      if (rechecks.size > 5000) rechecks = new Set([...rechecks].slice(-5000));
+      if (added) schedule();
+    }
+    function onMutations(list) {
+      for (const m of list) {
+        if (m.type === "attributes") {
           // the site switched theme (e.g. dark mode class on <html>/<body>) → repaint everything
           if (m.attributeName === "class") {
             const set = v => new Set((v || "").split(/\s+/).filter(c => c && !c.startsWith("web95-")));
@@ -213,6 +236,7 @@
       seen = new WeakSet();
       walker = null;
       queue = [];
+      rechecks.clear();
       const attrs = ["data-w95bg", "data-w95grad", "data-w95grad-b", "data-w95grad-a", "data-w95imglink", "data-w95ink", "data-w95field", "data-w95bare", "data-w95pin", "data-w95dot"];
       document.querySelectorAll(attrs.map(a => `[${a}]`).join(",")).forEach(el => attrs.forEach(a => el.removeAttribute(a)));
       enqueue(document.body);
@@ -224,18 +248,24 @@
       w95WhenBody(() => {
         if (!running) return;
         enqueue(document.body);
-        observer = new MutationObserver(onMutations);
-        observer.observe(document.body, { childList: true, subtree: true });
-        observer.observe(root, { attributes: true, attributeOldValue: true, attributeFilter: ["class", "data-theme", "data-color-mode"] });
-        observer.observe(document.body, { attributes: true, attributeOldValue: true, attributeFilter: ["class", "data-theme"] });
+        // Separate observers on purpose: observing the same node twice with one observer
+        // *replaces* its options, which silently switched off watching for new content (v0.3.0 bug).
+        childObserver = new MutationObserver(onChildren);
+        childObserver.observe(document.body, { childList: true, subtree: true });
+        themeObserver = new MutationObserver(onMutations);
+        themeObserver.observe(root, { attributes: true, attributeOldValue: true, attributeFilter: ["class", "data-theme", "data-color-mode"] });
+        themeObserver.observe(document.body, { attributes: true, attributeOldValue: true, attributeFilter: ["class", "data-theme"] });
+        styleObserver = new MutationObserver(onStyleChange);
+        styleObserver.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "style"] });
       });
     }
     function stop() {
       running = false;
-      if (observer) observer.disconnect();
-      observer = null;
+      for (const o of [childObserver, themeObserver, styleObserver]) if (o) o.disconnect();
+      childObserver = themeObserver = styleObserver = null;
       queue = [];
       walker = null;
+      rechecks.clear();
     }
     return { start, stop };
   })();
