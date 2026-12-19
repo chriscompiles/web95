@@ -411,3 +411,136 @@ def globe_strip(n=28, frames=16):
 
 def throbber_globe():
     return spinning_globe(28, 0.0)
+
+
+# ---------------------------------------------------------------- GeoCities mode
+import random
+
+
+def tile_stars(n=64, seed=1995):
+    """Seamless black starfield tile."""
+    rnd = random.Random(seed)
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
+    px = img.load()
+    for _ in range(46):
+        x, y = rnd.randrange(n), rnd.randrange(n)
+        px[x, y] = rnd.choice([(255, 255, 255), (192, 192, 192), (128, 128, 128), (255, 255, 160)]) + (255,)
+    for colour in [(255, 255, 255), (255, 255, 0), (0, 255, 255), (255, 160, 255)]:
+        cx, cy = rnd.randrange(n), rnd.randrange(n)
+        for dx, dy in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)]:
+            px[(cx + dx) % n, (cy + dy) % n] = colour + (255,)
+    # one big four-point twinkle
+    cx, cy = rnd.randrange(n), rnd.randrange(n)
+    for d in range(-3, 4):
+        c = (255, 255, 255) if abs(d) < 2 else (160, 160, 255)
+        px[(cx + d) % n, cy] = c + (255,)
+        px[cx, (cy + d) % n] = c + (255,)
+    return img
+
+
+def tile_sky(w=96, h=64, seed=7):
+    """Seamless light-blue sky with puffy pixel clouds."""
+    rnd = random.Random(seed)
+    sky = (127, 200, 255)
+    img = Image.new("RGBA", (w, h), sky + (255,))
+    px = img.load()
+    blobs = []
+    for cx, cy in [(14, 12), (62, 30), (30, 52)]:
+        for _ in range(6):
+            blobs.append((cx + rnd.randint(-11, 11), cy + rnd.randint(-3, 3), rnd.randint(6, 10), rnd.randint(3, 5)))
+    for y in range(h):
+        for x in range(w):
+            inside = shade = False
+            for bx, by, rx, ry in blobs:
+                for ox in (-w, 0, w):
+                    for oy in (-h, 0, h):
+                        dx, dy = (x - bx - ox) / rx, (y - by - oy) / ry
+                        dd = dx * dx + dy * dy
+                        if dd < 1:
+                            inside = True
+                            if dy > 0.45:
+                                shade = True
+            if inside:
+                px[x, y] = ((214, 232, 255) if shade else (255, 255, 255)) + (255,)
+    return img
+
+
+FONT5x7 = {
+    "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    "N": ["#...#", "##..#", "##..#", "#.#.#", "#..##", "#..##", "#...#"],
+    "D": ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
+    "E": ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+    "R": ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
+    "C": [".###.", "#...#", "#....", "#....", "#....", "#...#", ".###."],
+    "O": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    "S": [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+    "T": ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+    "I": ["###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"],
+    " ": ["...", "...", "...", "...", "...", "...", "..."],
+}
+
+
+def _text(px, s, x, y, colour):
+    for ch in s:
+        g = FONT5x7[ch]
+        for j, row in enumerate(g):
+            for i, c in enumerate(row):
+                if c == "#":
+                    px[x + i, y + j] = colour
+        x += len(g[0]) + 1
+
+
+def _text_width(s):
+    return sum(len(FONT5x7[c][0]) + 1 for c in s) - 1
+
+
+def construction_strip(frames=4):
+    """Classic 88x31 'UNDER CONSTRUCTION' badge with marching hazard stripes."""
+    W, H = 88, 31
+    strip = Image.new("RGBA", (W * frames, H), (0, 0, 0, 0))
+    yellow, black = (255, 214, 0, 255), (0, 0, 0, 255)
+    for f in range(frames):
+        img = Image.new("RGBA", (W, H), yellow)
+        px = img.load()
+        for y in range(H):
+            for x in range(W):
+                if y < 5 or y > 25:
+                    px[x, y] = black if ((x + y + f * 2) // 4) % 2 == 0 else yellow
+        for x in range(W):
+            px[x, 0] = px[x, H - 1] = black
+        for y in range(H):
+            px[0, y] = px[W - 1, y] = black
+        _text(px, "UNDER", (W - _text_width("UNDER")) // 2, 7, black)
+        _text(px, "CONSTRUCTION", (W - _text_width("CONSTRUCTION")) // 2, 16, black)
+        strip.alpha_composite(img, (f * W, 0))
+    return strip
+
+
+DIGITS5x9 = [
+    [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", "..#..", "..#..", ".###."],
+    [".###.", "#...#", "....#", "....#", "...#.", "..#..", ".#...", "#....", "#####"],
+    [".###.", "#...#", "....#", "....#", "..##.", "....#", "....#", "#...#", ".###."],
+    ["...#.", "..##.", ".#.#.", "#..#.", "#..#.", "#####", "...#.", "...#.", "...#."],
+    ["#####", "#....", "#....", "####.", "....#", "....#", "....#", "#...#", ".###."],
+    [".###.", "#...#", "#....", "#....", "####.", "#...#", "#...#", "#...#", ".###."],
+    ["#####", "....#", "....#", "...#.", "...#.", "..#..", "..#..", "..#..", "..#.."],
+    [".###.", "#...#", "#...#", "#...#", ".###.", "#...#", "#...#", "#...#", ".###."],
+    [".###.", "#...#", "#...#", "#...#", ".####", "....#", "....#", "#...#", ".###."],
+]
+
+
+def digits_strip():
+    """Odometer-style hit counter digits 0-9, each cell 9x13."""
+    cw, ch = 9, 13
+    img = Image.new("RGBA", (cw * 10, ch), (0, 0, 0, 255))
+    px = img.load()
+    for d, g in enumerate(DIGITS5x9):
+        ox = d * cw
+        for y in range(ch):
+            px[ox + cw - 1, y] = (64, 64, 64, 255)
+        for j, row in enumerate(g):
+            for i, c in enumerate(row):
+                if c == "#":
+                    px[ox + 2 + i, 2 + j] = (0, 255, 0, 255)
+    return img

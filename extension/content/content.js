@@ -14,6 +14,12 @@
     bg: "grey",
     home: "https://web.archive.org/web/1998/http://www.yahoo.com/",
     disabledSites: [],
+    theme: "classic",        // "classic" | "geocities"
+    geoTile: "stars",        // "stars" | "sky"
+    geoSparkles: true,
+    geoBadges: true,
+    modem: "off",            // "off" | "56k" | "28k" | "14k"
+    modemLast: "28k",
   };
   let settings = { ...DEFAULTS };
 
@@ -59,7 +65,7 @@
     return best;
   }
 
-  const SKIP_TAGS = new Set(["HTML", "BODY", "BUTTON", "SELECT", "OPTION", "IMG", "VIDEO",
+  const SKIP_TAGS = new Set(["HTML", "BODY", "BUTTON", "SELECT", "OPTION", "IMG", "VIDEO", "HR", "WEB95-GEO",
     "CANVAS", "IFRAME", "PICTURE", "SOURCE", "SCRIPT", "STYLE", "LINK", "META", "NOSCRIPT", "TEMPLATE", "WEB95-FRAME"]);
 
   // ------------------------------------------------------------------ Painter
@@ -110,6 +116,7 @@
         }
         return;
       }
+      if (tag === "IMG") return Dialup.track(el);
       if (SKIP_TAGS.has(tag)) return;
       const cs = getComputedStyle(el);
       if (cs.position === "fixed" || cs.position === "sticky") Pinned.add(el);
@@ -147,10 +154,13 @@
         // little coloured bits (status dots, toggles) keep their colour; big dark areas go flat
         const small = el.offsetWidth * el.offsetHeight < 1600;
         target = small && !el.textContent.trim() ? websafe(r, g, b) : "page";
+        if (target !== "page") el.setAttribute("data-w95dot", "");
       } else {
         target = websafe(r, g, b);
         if (target === "ffffff") target = "page";
       }
+      // floating surfaces (menus, sticky bars, pop-ups) stay solid in GeoCities mode
+      if (cs.position === "absolute" || cs.position === "fixed" || cs.position === "sticky") el.setAttribute("data-w95pin", "");
       el.setAttribute("data-w95bg", target);
     }
 
@@ -203,7 +213,7 @@
       seen = new WeakSet();
       walker = null;
       queue = [];
-      const attrs = ["data-w95bg", "data-w95grad", "data-w95grad-b", "data-w95grad-a", "data-w95imglink", "data-w95ink", "data-w95field", "data-w95bare"];
+      const attrs = ["data-w95bg", "data-w95grad", "data-w95grad-b", "data-w95grad-a", "data-w95imglink", "data-w95ink", "data-w95field", "data-w95bare", "data-w95pin", "data-w95dot"];
       document.querySelectorAll(attrs.map(a => `[${a}]`).join(",")).forEach(el => attrs.forEach(a => el.removeAttribute(a)));
       enqueue(document.body);
     }
@@ -271,7 +281,7 @@
     }
 
     function adjust(el) {
-      if (W95Frame.isHost(el)) return;
+      if (el.tagName.startsWith("WEB95-")) return;
       const cs = getComputedStyle(el);
       const pos = cs.position;
       if (pos === "sticky") {
@@ -320,7 +330,7 @@
       try {
         for (const x of xs) for (const y of ys) {
           const el = document.elementFromPoint(x, y);
-          if (!el || W95Frame.isHost(el)) continue;
+          if (!el || el.tagName.startsWith("WEB95-")) continue;
           for (let n = el; n && n !== document.body && n !== root; n = n.parentElement) {
             if (els.has(n) || visited.has(n)) break;
             visited.add(n);
@@ -363,6 +373,114 @@
     return { add, consider, refresh, update, probe, markDirty };
   })();
 
+  // ------------------------------------------------------------------ Dial-up pictures
+  // Pictures arrive line by line, a couple at a time, at a (playfully sped-up) modem speed.
+  // Big ones load like progressive JPEGs: a blurry pass first, then they sharpen.
+  const Dialup = (() => {
+    // seconds per megapixel on screen, and the longest any one picture may take
+    const SPEEDS = { "56k": [5, 4], "28k": [10, 8], "14k": [20, 15] };
+    const PARALLEL = 2;
+    let speed = null, io = null, queue = [], active = new Map(), total = 0, finished = 0, ticker = null;
+
+    function tiny(img) {
+      const r = img.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.width * r.height < 48 * 48;
+    }
+
+    function track(img) {
+      if (!speed || img.hasAttribute("data-w95dl")) return;
+      if (tiny(img)) return img.setAttribute("data-w95dl", "skip");
+      img.setAttribute("data-w95dl", "wait");
+      io.observe(img);
+    }
+
+    function onVisible(entries) {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const img = e.target;
+        io.unobserve(img);
+        const go = () => enqueue(img);
+        if (img.complete && img.naturalWidth) go();
+        else {
+          img.addEventListener("load", go, { once: true });
+          img.addEventListener("error", () => img.setAttribute("data-w95dl", "done"), { once: true });
+        }
+      }
+    }
+
+    function enqueue(img) {
+      if (!speed || img.getAttribute("data-w95dl") !== "wait") return;
+      queue.push(img);
+      total++;
+      pump();
+    }
+
+    function pump() {
+      while (speed && active.size < PARALLEL && queue.length) start(queue.shift());
+      report();
+    }
+
+    function start(img) {
+      if (!img.isConnected) { total--; return; }
+      const r = img.getBoundingClientRect();
+      const area = r.width * r.height;
+      // icons and avatars don't count as pictures
+      if (area < 48 * 48) { img.setAttribute("data-w95dl", "skip"); total--; return; }
+      const [perMP, max] = SPEEDS[speed];
+      const dur = Math.min(max, Math.max(0.6, (area / 1e6) * perMP));
+      img.style.setProperty("--w95-dl-dur", dur.toFixed(2) + "s");
+      img.style.setProperty("--w95-dl-steps", String(Math.max(6, Math.round(r.height / 6))));
+      img.setAttribute("data-w95dl", area > 120000 ? "prog" : "scan");
+      const end = () => finish(img);
+      img.addEventListener("animationend", end, { once: true });
+      active.set(img, { t0: performance.now(), dur: dur * 1000, timer: setTimeout(end, dur * 1000 + 800) });
+    }
+
+    function finish(img) {
+      const job = active.get(img);
+      if (!job) return;
+      clearTimeout(job.timer);
+      active.delete(img);
+      img.setAttribute("data-w95dl", "done");
+      finished++;
+      pump();
+    }
+
+    function report() {
+      if (!active.size && !queue.length) {
+        clearInterval(ticker); ticker = null;
+        total = finished = 0;
+        W95Frame.setActivity(null);
+        return;
+      }
+      if (!ticker) ticker = setInterval(report, 250);
+      let partial = 0;
+      for (const job of active.values()) partial += Math.min(1, (performance.now() - job.t0) / job.dur);
+      const n = Math.min(total, finished + 1);
+      W95Frame.setActivity(`Downloading picture ${n} of ${total}...`, (finished + partial) / Math.max(1, total));
+    }
+
+    function setSpeed(next) {
+      next = SPEEDS[next] ? next : null;
+      if (next === speed) return;
+      speed = next;
+      if (!speed) {
+        if (io) io.disconnect();
+        io = null;
+        document.querySelectorAll('img[data-w95dl="wait"], img[data-w95dl="scan"], img[data-w95dl="prog"]')
+          .forEach(img => img.removeAttribute("data-w95dl"));
+        for (const job of active.values()) clearTimeout(job.timer);
+        active.clear(); queue = []; report();
+        return;
+      }
+      if (!io) io = new IntersectionObserver(onVisible, { rootMargin: "0px" });
+      // pick up pictures already on the page (the painter may have passed them earlier)
+      w95WhenBody(() => document.querySelectorAll("img:not([data-w95dl])").forEach(track));
+    }
+
+    return { track, setSpeed };
+  })();
+
   // ------------------------------------------------------------------ app-style pages
   // Pages that lock <html>/<body> to the viewport need to shrink to fit inside the frame.
   function detectAppLayout() {
@@ -386,8 +504,16 @@
     root.classList.toggle("web95-cursor", on && settings.cursor);
     root.classList.toggle("web95-frame", frameOn);
     root.classList.toggle("web95-compact", frameOn && settings.compact);
+    const geo = on && settings.theme === "geocities";
+    root.classList.toggle("web95-geo", geo);
+    root.classList.toggle("web95-tile-stars", geo && settings.geoTile !== "sky");
+    root.classList.toggle("web95-tile-sky", geo && settings.geoTile === "sky");
+    const modem = on ? settings.modem : "off";
+    root.classList.toggle("web95-dialup", !!modem && modem !== "off");
     if (on) Painter.start(); else Painter.stop();
     W95Frame.set(frameOn, settings, { save });
+    W95Geo.set(geo, settings, frameOn);
+    Dialup.setSpeed(modem);
     Pinned.update(frameOn ? (settings.compact ? W95_FRAME_TOP_COMPACT : W95_FRAME_TOP) : 0, frameOn ? W95_FRAME_BOTTOM : 0);
   }
 

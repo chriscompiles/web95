@@ -63,6 +63,9 @@ const W95Frame = (() => {
       { label: "Classic Pointers", setting: "cursor" },
       { label: "White Background", setting: "bg", value: "white", off: "grey" },
       "-",
+      { label: "GeoCities Mode", setting: "theme", value: "geocities", off: "classic" },
+      { label: "Dial-up Pictures", action: "toggleModem", checked: s => !!s.modem && s.modem !== "off" },
+      "-",
       { label: "Refresh", action: "refresh" },
       { label: "Full Screen", action: "fullscreen" },
     ],
@@ -202,7 +205,10 @@ u { text-decoration: underline; }
 }
 .seg img { width: 16px; height: 16px; flex: none; }
 .status { flex: 1; }
-.stext { overflow: hidden; text-overflow: ellipsis; }
+.stext { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; white-space: nowrap; }
+.stext.scroll { text-overflow: clip; }
+.stext.scroll span { display: inline-block; padding-left: 100%; animation: marquee 22s linear infinite; }
+@keyframes marquee { to { transform: translateX(-100%); } }
 .progress { width: 140px; flex: none; padding: 3px; }
 .bar {
   height: 12px; width: 0;
@@ -282,9 +288,9 @@ u { text-decoration: underline; }
   <div class="body">
     <img src="${A.app}" alt="">
     <div>
-      <p><b>Web95</b> &nbsp;Version 0.2</p>
+      <p><b>Web95</b> &nbsp;Version 0.3</p>
       <p>Browse the modern web like it's 1995. All of today's websites, none of today's rounded corners.</p>
-      <p>Alt+Shift+9 switches Web95 on and off.<br>Go &gt; This Site in 1996 opens the Wayback Machine.</p>
+      <p>Alt+Shift+9 switches Web95 on and off.<br>Go &gt; This Site in 1996 opens the Wayback Machine.<br>View &gt; GeoCities Mode for the full homepage experience.</p>
     </div>
   </div>
   <div class="row"><button class="btn dok">OK</button></div>
@@ -332,6 +338,10 @@ u { text-decoration: underline; }
         break;
       case "wayback": go(`https://web.archive.org/web/${extra.year}/${location.hostname}/`); break;
       case "options": chrome.runtime.sendMessage({ type: "openOptions" }); break;
+      case "toggleModem":
+        if (settings.modem && settings.modem !== "off") hooks.save({ modem: "off", modemLast: settings.modem });
+        else hooks.save({ modem: settings.modemLast || "28k" });
+        break;
       case "about": $.dialog.hidden = false; shadow.querySelector(".dok").focus(); break;
     }
   }
@@ -429,6 +439,8 @@ u { text-decoration: underline; }
     if (window.navigation && navigation.addEventListener) {
       navigation.addEventListener("navigate", e => {
         if (e.hashChange || !e.destination) return;
+        // apps like Google Maps quietly rewrite the address as you pan: that isn't a page load
+        if (e.navigationType === "replace" && e.destination.sameDocument) return;
         setLoading(true, "Website found. Waiting for reply...");
       });
       navigation.addEventListener("navigatesuccess", () => { setLoading(false); refreshLocation(); });
@@ -453,7 +465,8 @@ u { text-decoration: underline; }
       const mi = document.createElement("div");
       mi.className = "mi" + (it.disabled ? " dis" : "");
       mi._item = it;
-      const checked = it.setting && (it.value !== undefined ? settings[it.setting] === it.value : !!settings[it.setting]);
+      const checked = it.checked ? it.checked(settings) :
+        it.setting && (it.value !== undefined ? settings[it.setting] === it.value : !!settings[it.setting]);
       if (checked) mi.classList.add("on");
       mi.innerHTML = `<span class="chk">${GLYPH.tick}</span>`;
       mi.appendChild(document.createTextNode(it.label));
@@ -473,22 +486,71 @@ u { text-decoration: underline; }
     shadow.querySelectorAll(".menu.open").forEach(m => m.classList.remove("open"));
   }
 
+  let activity = null; // { text, fraction } while pictures are "downloading"
+  let scrollMsg = "";
+
+  function showText(t) {
+    $.stext.classList.remove("scroll");
+    $.stext.textContent = t;
+  }
+  function geoMessage() {
+    const t = (document.title || location.hostname).trim().slice(0, 48);
+    return `*~*~* Welcome to ${t}!!! *~*~* Thanks for stopping by :-) *~*~* Don't forget to sign my guestbook! ` +
+      `*~*~* Best viewed in Netscape Navigator at 800x600 *~*~*`;
+  }
   function setStatus(text) {
     if (!mounted) return;
-    $.stext.textContent = text || idleText;
+    if (text) return showText(text);
+    if (loading) return showText(idleText);
+    if (activity) return showText(activity.text);
+    if (settings.theme === "geocities") {
+      const msg = geoMessage();
+      if (!$.stext.classList.contains("scroll") || msg !== scrollMsg) {
+        scrollMsg = msg;
+        $.stext.classList.add("scroll");
+        $.stext.innerHTML = "";
+        const span = document.createElement("span");
+        span.textContent = msg;
+        $.stext.appendChild(span);
+      }
+      return;
+    }
+    showText("Done");
+  }
+  function busy() {
+    host.toggleAttribute("loading", loading || !!activity);
+    if (!loading && activity) {
+      $.bar.classList.remove("done");
+      $.bar.style.animation = "none";
+      $.bar.style.width = Math.round(Math.min(1, activity.fraction) * 100) + "%";
+    } else if (!loading) {
+      $.bar.style.animation = "";
+    }
   }
   function setLoading(on, text) {
     if (!mounted) { loading = on; return; }
     loading = on;
-    host.toggleAttribute("loading", on);
     if (on) {
       $.bar.classList.remove("done");
+      $.bar.style.animation = "";
       $.bar.style.width = "";
       idleText = text || "Opening page...";
     } else {
       $.bar.classList.add("done");
-      setTimeout(() => { if (!loading) { $.bar.classList.remove("done"); $.bar.style.width = "0"; } }, 400);
+      setTimeout(() => { if (!loading && !activity) { $.bar.classList.remove("done"); $.bar.style.width = "0"; } }, 400);
       idleText = "Done";
+    }
+    busy();
+    setStatus(null);
+  }
+  function setActivity(text, fraction = 0) {
+    if (!mounted) return;
+    const was = !!activity;
+    activity = text ? { text, fraction } : null;
+    busy();
+    if (!activity && was && !loading) {
+      $.bar.classList.add("done");
+      setTimeout(() => { if (!loading && !activity) { $.bar.classList.remove("done"); $.bar.style.width = "0"; } }, 400);
     }
     setStatus(null);
   }
@@ -500,6 +562,7 @@ u { text-decoration: underline; }
     if (force || t !== lastTitle) {
       lastTitle = t;
       $.title.textContent = `${t} - Web95`;
+      setStatus(null);
     }
     if (force || location.href !== lastHref) {
       lastHref = location.href;
@@ -520,7 +583,8 @@ u { text-decoration: underline; }
       host.style.setProperty("display", "block", "important");
       host.toggleAttribute("compact", !!s.compact);
       host.toggleAttribute("cursor", !!s.cursor);
-      host.toggleAttribute("loading", loading);
+      busy();
+      setStatus(null);
       if (!host.isConnected && document.body) document.body.appendChild(host);
     };
     w95WhenBody(show);
@@ -530,5 +594,5 @@ u { text-decoration: underline; }
   // let hit-testing see through the frame for a moment (used to find headers hidden under it)
   function setProbing(on) { if (host) host.toggleAttribute("probing", on); }
 
-  return { set, isHost, setProbing };
+  return { set, isHost, setProbing, setActivity };
 })();

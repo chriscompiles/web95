@@ -76,3 +76,22 @@ input[type="text"] {
 }
 .btn:active { box-shadow: var(--pressed); }
 .btn:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+
+/* tabs */
+.tab { border: none; font: 11px var(--ui); cursor: inherit; color: #000; margin-right: -2px; }
+.tab:not(.active) { top: 3px; padding-bottom: 1px; }
+.tab.active { padding: 4px 12px 4px; z-index: 2; }
+.tab:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+.panel[hidden] { display: none; }
+fieldset.dim, fieldset.dim label { color: #808080; text-shadow: 1px 1px 0 #fff; }
+
+/* Win95 dropdowns */
+label.field { justify-content: space-between; gap: 10px; padding: 3px 0; }
+select {
+  -webkit-appearance: none; appearance: none; border: none; outline: none;
+  font: 11px var(--ui); height: 21px; padding: 2px 22px 2px 4px; min-width: 150px; color: #000;
+  background: #fff var(--btn-down) no-repeat right 2px top 2px / 16px 16px;
+  box-shadow: var(--sunken); image-rendering: pixelated; cursor: inherit;
+}
+#modem { min-width: 0; flex: 1; }
+select:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }

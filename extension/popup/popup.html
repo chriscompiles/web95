@@ -13,8 +13,11 @@
       <button class="tb" id="closeBtn" title="Close"></button>
     </div>
 
-    <div class="tabs"><div class="tab active">General</div></div>
-    <div class="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="general">General</button>
+      <button class="tab" role="tab" data-tab="effects">Effects</button>
+    </div>
+    <div class="panel" id="tab-general">
       <div class="hero">
         <img id="heroIcon" alt="">
         <div>
@@ -32,7 +35,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>Page background</legend>
+        <legend>Page background (classic style)</legend>
         <div class="row">
           <label><input type="radio" name="bg" value="grey"> Classic grey</label>
           <label><input type="radio" name="bg" value="white"> White</label>
@@ -50,6 +53,36 @@
       </fieldset>
 
       <p class="hint">Tip: press <b>Alt+Shift+9</b> to switch Web95 on and off.</p>
+    </div>
+
+    <div class="panel" id="tab-effects" hidden>
+      <fieldset>
+        <legend>Style</legend>
+        <label><input type="radio" name="theme" value="classic"> Classic Windows 95</label>
+        <label><input type="radio" name="theme" value="geocities"> GeoCities homepage</label>
+      </fieldset>
+
+      <fieldset id="geoBox">
+        <legend>GeoCities</legend>
+        <label class="field">Background
+          <select id="geoTile"><option value="stars">Starfield</option><option value="sky">Blue sky</option></select>
+        </label>
+        <label><input type="checkbox" id="geoSparkles"> Sparkly mouse trail</label>
+        <label><input type="checkbox" id="geoBadges"> Under-construction sign and hit counter</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pictures</legend>
+        <label class="field">Modem speed
+          <select id="modem">
+            <option value="off">Broadband (pictures load instantly)</option>
+            <option value="56k">56k modem</option>
+            <option value="28k">28.8k modem</option>
+            <option value="14k">14.4k modem</option>
+          </select>
+        </label>
+        <p class="hint">Pictures load line by line, two at a time, and big ones start blurry. Speeds are sped up a little, so browsing stays bearable.</p>
+      </fieldset>
     </div>
 
     <div class="buttons">

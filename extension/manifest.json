@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Web95",
-  "version": "0.2.0",
-  "description": "Browse the modern web like it's 1995: Windows 95 controls, blue underlined links, grey pages and a retro browser window.",
+  "version": "0.3.0",
+  "description": "Browse the modern web like it's 1995: Windows 95-style controls, blue underlined links, a retro browser window, GeoCities mode and dial-up pictures.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -42,6 +42,7 @@
       "js": [
         "content/assets.js",
         "content/frame.js",
+        "content/geo.js",
         "content/content.js"
       ],
       "run_at": "document_start"

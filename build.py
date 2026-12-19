@@ -44,6 +44,9 @@ def build_css():
         "RADIO_OFF": uri(P.radio(False)),
         "RADIO_ON": uri(P.radio(True)),
         "WEBSAFE_RULES": websafe_rules(),
+        # tiles are stored at 2x so they stay crisp on high-DPI screens
+        "TILE_STARS": uri(P.scale(P.tile_stars(), 2)),
+        "TILE_SKY": uri(P.scale(P.tile_sky(), 2)),
     }
     for k, v in subs.items():
         tpl = tpl.replace("{{" + k + "}}", v)
@@ -68,6 +71,8 @@ def build_assets(subs):
         "throbber": uri(P.throbber_globe()),
         "throbberStrip": uri(P.globe_strip(28, 16)),
         "app": uri(P.app_icon()),
+        "construction": uri(P.scale(P.construction_strip(), 2)),
+        "digits": uri(P.scale(P.digits_strip(), 2)),
         "check": subs["CHECK_ON"],
         "checkOff": subs["CHECK_OFF"],
         "radio": subs["RADIO_ON"],

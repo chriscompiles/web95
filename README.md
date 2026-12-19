@@ -9,8 +9,22 @@ browser window wrapped around every page.
 
 ![A modern landing page, before and with Web95](docs/landing-before-after.png)
 
+**New in 0.3: GeoCities mode** (View › GeoCities Mode). Starfield or blue-sky tiles, Comic Sans headings,
+a sparkly mouse trail, an under-construction sign, a hit counter and a scrolling message in the status bar:
+
+![GeoCities mode on a dark-mode feed](docs/geocities-starfield.png)
+
 <details>
 <summary>More screenshots</summary>
+
+GeoCities mode with the blue-sky tile:
+
+![GeoCities mode, blue sky](docs/geocities-sky.png)
+
+Dial-up pictures: images arrive line by line, and big ones start blurry, like progressive JPEGs over a 28.8k modem:
+
+![A photo halfway through "downloading"](docs/dialup.png)
+
 
 A dark-mode social feed, before and with Web95:
 
@@ -26,14 +40,14 @@ Win95 scrollbars, buttons, tick boxes and radio buttons:
 
 The settings window:
 
-![Web95 Properties](docs/settings.png)
+![Web95 Properties](docs/settings.png) ![Web95 Properties, Effects tab](docs/settings-effects.png)
 
 *(Screenshots use made-up demo pages from `test/pages`.)*
 </details>
 
 ## Install
 
-1. Download **`web95-v0.2.0.zip`** from the [latest release](../../releases/latest) and unzip it somewhere you'll keep it.
+1. Download the zip from the [latest release](../../releases/latest) and unzip it somewhere you'll keep it.
 2. In Chrome, go to `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped **`web95`** folder.
 4. Pin Web95 from the puzzle-piece menu and open any website.
@@ -62,17 +76,29 @@ Prefer the source? Clone the repo (or **Code › Download ZIP**) and choose the 
 - **Favorites** has a few classic sites from the archive
 - Minimise for compact toolbars; close to hide the frame
 
+**GeoCities mode** (Effects tab, or View › GeoCities Mode)
+- Starfield or blue-sky tiled backgrounds, with light-on-dark text and cyan links on the starfield
+- Comic Sans headings and rainbow dividers
+- Sparkly mouse trail, under-construction sign and a per-site hit counter (each can be turned off)
+- A scrolling welcome message in the status bar
+
+**Dial-up pictures** (Effects tab, or View › Dial-up Pictures)
+- Pictures load line by line, two at a time, at 56k, 28.8k or 14.4k
+- Big pictures load like progressive JPEGs: a blurry pass, then they sharpen
+- Pictures further down the page only start "downloading" when you scroll to them
+- The status bar counts them in: "Downloading picture 3 of 7..."
+- Speeds are sped up a little so browsing stays bearable
+
 **Controls**
-- Click the toolbar icon for settings: on/off, frame, compact toolbars, pointers, grey or white pages, home page
+- Click the toolbar icon for settings: on/off, frame, compact toolbars, pointers, grey or white pages, home page, plus GeoCities and dial-up on the Effects tab
 - Turn it off for individual websites
 - **Alt+Shift+9** switches Web95 on and off (change it at `chrome://extensions/shortcuts`)
 
-Web95 collects no data. Settings are saved in Chrome's own extension storage.
+Web95 collects no data. Settings (and the hit counter's visit counts) are saved in Chrome's own extension storage.
 
 ## Known rough edges
 
 - Canvas-drawn apps (Google Maps' map, Docs, Figma, games) only get the frame and the controls around them.
-- On Google Maps the loading bar flickers as you pan, because Maps updates its address constantly. A fix is coming in 0.3.
 - The frame takes about 136px of height. Use compact toolbars or close the frame on small screens.
 - Sites that change their hover colours on the fly aren't always flattened.
 
@@ -80,8 +106,8 @@ Found a site that looks broken? [Open an issue](../../issues) with a screenshot.
 
 ## Ideas for later
 
-- GeoCities mode (tiled backgrounds, under-construction GIFs, visitor counters)
-- Fake dial-up loading, with sound
+- More GeoCities tiles and a webring footer
+- Modem handshake sounds
 - Firefox version
 - Chrome Web Store listing
 
@@ -93,12 +119,13 @@ extension/            ← the extension Chrome loads
   content/retro.css     the reskin, injected before the page paints (generated)
   content/content.js    settings, colour flattening, keeping fixed headers clear of the frame
   content/frame.js      the retro browser window, in a closed shadow root
+  content/geo.js        GeoCities extras: sparkle trail, under-construction sign, hit counter
   content/assets.js     pixel-art icons as data URIs (generated)
   popup/                the Web95 Properties window
   background.js         keyboard shortcut, search, history, new window
 src/
   retro.css             stylesheet template
-  pixels.py             all the pixel art: cursors, scrollbar arrows, toolbar icons, globe
+  pixels.py             all the pixel art: cursors, scrollbar arrows, toolbar icons, globe, GeoCities tiles and badges
 build.py                regenerates retro.css, assets.js and the icons from src/
 test/                   demo pages and Puppeteer checks
 ```
@@ -119,6 +146,7 @@ python3 -m http.server 8765 &      # serves the demo pages
 npm run shots                       # before/after screenshots into ../preview
 npm run interact                    # status bar, compact mode, on/off, per-site
 npm run v2                          # Maps-, Google- and BBC-style layouts
+npm run v3                          # GeoCities mode, dial-up pictures, address-rewriting apps
 npm run perf                        # long-task timing on a 76,000-element page
 ```
 
@@ -126,6 +154,12 @@ All artwork is original pixel art drawn for this project. The bevel styling was 
 [98.css](https://github.com/jdan/98.css).
 
 ## Changelog
+
+**0.3.0**
+- GeoCities mode: starfield or blue-sky tiles, Comic Sans headings, rainbow dividers, sparkly mouse trail, under-construction sign, per-site hit counter and a scrolling status-bar message
+- Dial-up pictures: images load line by line at 56k, 28.8k or 14.4k, big ones blurry-then-sharp, with progress in the status bar
+- New Effects tab in the settings window, and both modes in the View menu
+- Fixed: the loading bar no longer flickers on apps that rewrite their address as you use them (like Google Maps)
 
 **0.2.0**
 - Map-style pages: search boxes and side panels no longer hide under the frame; top-of-page overlay headers move down too

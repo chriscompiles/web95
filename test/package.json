@@ -6,7 +6,8 @@
     "shots": "node shoot.mjs",
     "interact": "node interact.mjs",
     "v2": "node v2.mjs",
-    "perf": "node heavy.mjs"
+    "perf": "node heavy.mjs",
+    "v3": "node v3.mjs"
   },
   "keywords": [],
   "author": "",

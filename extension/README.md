@@ -1,4 +1,4 @@
-# Web95 — v0.2
+# Web95 — v0.3
 
 Browse the modern web like it's 1995. A Chrome extension that keeps every site working
 but gives it a classic Windows 95 look.
@@ -32,6 +32,14 @@ To update later, replace the folder's files and click the ↻ reload icon on the
 - **Favorites** has a few classic sites from the archive (and Space Jam, which is still online)
 - The minimise button switches to compact toolbars; the close button hides the frame
 
+**GeoCities mode** (Effects tab, or View > GeoCities Mode)
+- Starfield or blue-sky tiles, Comic Sans headings, rainbow dividers
+- Sparkly mouse trail, under-construction sign and a hit counter
+- A scrolling welcome message in the status bar
+
+**Dial-up pictures** (Effects tab, or View > Dial-up Pictures)
+- Pictures load line by line at 56k, 28.8k or 14.4k; big ones start blurry
+
 **Controls**
 - Click the Web95 icon for settings: on/off, frame, compact toolbars, pointers, grey/white page, home page
 - "Leave this site looking modern" turns it off for one website
@@ -45,6 +53,10 @@ To update later, replace the folder's files and click the ↻ reload icon on the
 - Hover colours that a site changes on the fly aren't always flattened.
 
 ## Changelog
+
+**0.3**
+- GeoCities mode and dial-up pictures, with a new Effects tab in settings
+- Fixed the loading bar flickering on apps that rewrite their address (like Google Maps)
 
 **0.2**
 - Map-style pages (Google Maps and other full-screen apps): search boxes and side panels no longer hide under the window frame. Overlay headers placed at the very top of a page are moved down too.
@@ -60,6 +72,7 @@ To update later, replace the folder's files and click the ↻ reload icon on the
 - `content/retro.css` — the reskin, injected before the page paints
 - `content/content.js` — settings, background-colour mapping, moving fixed headers below the frame
 - `content/frame.js` — the browser window (in a closed shadow root so pages can't restyle it)
+- `content/geo.js` — GeoCities extras: sparkle trail, under-construction sign, hit counter
 - `content/assets.js` — pixel-art icons as data URIs (generated)
 - `popup/` — the Web95 Properties window
 - `background.js` — keyboard shortcut, search, history and new-window actions

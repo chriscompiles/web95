@@ -43,7 +43,7 @@
 }
 
 /* ---------- flatten the modern look ---------- */
-:root:not(.web95-off) body :where(*:not(web95-frame)) {
+:root:not(.web95-off) body :where(*:not(web95-frame, web95-geo)) {
   border-radius: 0 !important;
   box-shadow: none !important;
   text-shadow: none !important;
@@ -52,14 +52,14 @@
   letter-spacing: normal !important;
 }
 /* black text everywhere; SVG icons and logos keep their own colours */
-:root:not(.web95-off) body :where(*:not(web95-frame, svg, svg *)) {
+:root:not(.web95-off) body :where(*:not(web95-frame, web95-geo, svg, svg *)) {
   color: #000 !important;
   -webkit-text-fill-color: currentColor !important;
 }
 :root:not(.web95-off) body svg[data-w95ink] { color: #000 !important; }
 
 /* body text in Times, except icon fonts and code */
-:root:not(.web95-off) body :where(*:not(web95-frame, i, svg, svg *, code, pre, kbd, samp, tt,
+:root:not(.web95-off) body :where(*:not(web95-frame, web95-geo, i, svg, svg *, code, pre, kbd, samp, tt,
     [class*="icon" i], [class*="material" i], [class*="symbol" i], [class*="glyph" i],
     [class^="fa-"], [class*=" fa-"], .fa, .fas, .far, .fab, .fal, .fa-solid, .fa-regular, .fa-brands, [data-icon], [aria-hidden="true"])) {
   font-family: var(--w95-body-font) !important;
@@ -494,4 +494,81 @@
     input[type="submit"], input[type="button"]) {
   cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAVCAYAAABPPm7SAAAAjUlEQVR4XtVUWw7AIAijy+5/ZRacGOYL4W9N5s+wKW0j0RxMVD4X12SCmVkO+eWSzAhC+AfB1tDbW7iaSQCsodB7IQ+6dAqhEhznrtCYhWCZu8ovhXh7MeCzwmqoh50TAgDNkzBUQSM5VZFKwfMgtUqoBxbVN/QEYRVpBTsTXRUq31Y5jVWD3KdMCijHA8qVNhWsgWu2AAAAAElFTkSuQmCC") 5 0, pointer !important;
   cursor: -webkit-image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAVCAYAAABPPm7SAAAAjUlEQVR4XtVUWw7AIAijy+5/ZRacGOYL4W9N5s+wKW0j0RxMVD4X12SCmVkO+eWSzAhC+AfB1tDbW7iaSQCsodB7IQ+6dAqhEhznrtCYhWCZu8ovhXh7MeCzwmqoh50TAgDNkzBUQSM5VZFKwfMgtUqoBxbVN/QEYRVpBTsTXRUq31Y5jVWD3KdMCijHA8qVNhWsgWu2AAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAqCAYAAADS4VmSAAAAy0lEQVR4Xu2Y0Q6AIAgAo/X/v2zTshWDxGFCG/echgeiBYuchB4F+VCedcQkGiSrKCtP6SkA4BoqmYPF3EAEEAbCwKZpIieqDmmeArUBokNiIxWyY/7fAIfATDHiyoCqmqVUMwBHrbgwwJ33XDUXcI6vpoDuDS1cGCC55aq1CBGcGXMDOYC8RMh3vNs9bxrmBqgEk7tiNNW2uYEI4G2Tf1oLbmpAfSPqBX9Tui7CKR3StYEpmBvoOexVfYH7o2JuIALoroEBPN5pnoId2hAxY2gfkm0AAAAASUVORK5CYII=") 2x) 5 0, pointer !important;
+}
+
+
+/* ==========================================================================
+   Dial-up pictures: images arrive line by line (content.js drives this)
+   ========================================================================== */
+:root.web95-dialup:not(.web95-off) body img:not([data-w95dl="done"], [data-w95dl="skip"], [data-w95dl="scan"], [data-w95dl="prog"]) {
+  clip-path: inset(0 0 100% 0) !important;
+}
+:root.web95-dialup:not(.web95-off) body img[data-w95dl="scan"] {
+  animation: w95-scan var(--w95-dl-dur, 2s) steps(var(--w95-dl-steps, 40), end) both !important;
+}
+/* big pictures load like progressive JPEGs: a blurry pass, then they sharpen */
+:root.web95-dialup:not(.web95-off) body img[data-w95dl="prog"] {
+  animation: w95-prog var(--w95-dl-dur, 3s) linear both !important;
+}
+@keyframes w95-scan {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes w95-prog {
+  0% { clip-path: inset(0 0 100% 0); filter: blur(7px) saturate(.5); animation-timing-function: steps(var(--w95-dl-steps, 30), end); }
+  60% { clip-path: inset(0 0 0 0); filter: blur(7px) saturate(.5); animation-timing-function: steps(3, end); }
+  100% { clip-path: inset(0 0 0 0); filter: blur(0) saturate(1); }
+}
+
+/* ==========================================================================
+   GeoCities mode
+   ========================================================================== */
+:root.web95-geo:not(.web95-off) { --w95-page: #000000; --w95-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAC9UlEQVR4Xu3dfXKaQACGcen0YN4kHsXexNzEo+QmdMBsMmKIAst+Pc9vptO/WjV592VZFukOh0N/ENYf7CfXyAA0ru/78c8cAwDXOQdo09yo77rhV/7NBoCzARK7Xq/jKx6PxySvHJpgOvIDGwDOBljpfD6P/zL8XSsbAM4GgLMB4AwAnAGAMwBwBgDOAOzk2VW4UhgAOPw6QOq1+dLYAHDJGoA+0kplA8AlawCVyQaAMwBwBgBudQCGnTC174aRN4bgNXcWcLnc7oI5ne73v+tnqw8BakP2AAwrhGGVUOllD4DyijYHeHYHSipz76OVffyx2QBwf2N9/rl7z/YSZvvB29v9K4UmeH+fvoPbHT1BKc2Viw0A9zAH6D/Po7tKz6NfHdF9fxl/9V13QkfABoD7aoAw8qdqa4IwN/j4+Dd+lLXXKygNYQPANTcH8FrAMjYAXLSVwLXcLbzN1p+fDQCXvQEU16vrIIENAGcDZLJ0pO7FBoCzARr3bB+EDQBnA8DZAHAGAM4AwBmATIb9BmHPQU4GAM6zADgbAM4AwBkAOAMAZwDgDACcAYB7DMDwpOlfnjatttgAcN8rgXOjfvK0abXFBoB7vBYQmsCRn8SzPXt7swHg8FcD1xZe7pEbiw0At7kBah0JnvTc2ABwmxugNtPGenUOUMq9fLHZAHC4BtA9GwCuugDU8lTuoPRnK1UXAMXlHGChrd/KVRobAK6aBmj1PDw3GwCuuAZo7RhbOhsArrgGUFo2AFxxAahtpW+p0lYGiwuA0nIOUIhcZz82AJwNAGcDwBmAFw3H6HCcbokBgHMOAGcDwBkAOAMAZwAyy/2t4QYAzrMAOBsALloAYl3HL23FLdbnKlW0AKhOzgHgbAA4AwBnAOAMAJwBgIsWgNL2u+s10QKgOrkO0Jil39xqA8DZADsLTwjvutPOr7SODQC3WwMsPRbpZ7HuGZz7f2wAuN0aQHWwAeAMAJwBgDMAn0q7lpHq/RgAOM8C4GwAuP9d2gBTBEjDmQAAAABJRU5ErkJggg=="); --w95-tile-size: 64px 64px; }
+:root.web95-geo.web95-tile-sky:not(.web95-off) { --w95-page: #7fc8ff; --w95-tile: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAACACAYAAABdhGZrAAADGklEQVR4Xu3dwW3UQBgFYBZtD1y5UgGlUE7SDp2ECrhypYpFQRoJWVlij8eemX3fd3fWjvL+57GcncvTy+32AUJ9DL1u+EsAiCYARBMAogkA0QSAaAJANAEgmgAQTQCIJgBEu269+uevW4+o8/yj7jjYQgMQ7XK7zfU2qGagxr07Fw1AtOkaYEkj8Ja1a1UNQLTpA/Ca9LVph6XpAwB7PEwANAE1HiYAUOP683fNYf18+dTvs5nH8ungt89vn7sGINr1+69111+etNQ2hslNT/f+zjUA0Va/DVruqe7dS72ntjkKDcIRNADRVjdAsbyXqm2E95j4nEEDEG1zAyyVRqh9H+fe2mDrmmHt0yz4lwYg2u4GKPY+Japl8rOHBiBaswYoykSufTpkonMmDUC05g2wbAIYmQYgmgAQTQCIJgBEEwCiCQDRBIBoAkA0ASCaABBNAIh22LtAPJba//gbff8GDUA0DTCo2om713Ji7z2PcvyoTaABiHZ5eplrl8hHsXeyzmq0JtAARLMGOEnqxB+dBiCaABBNAIhmDTCord+N2krat3JrAKJpgJOs3bXwaGkT/j0agGgaoJNZJnGrtcio16sBiKYB+K8yuWubYNTJX2gAommASdVO5LON9vbnkgYgmgbopNeeavek7syjAYimATpbTt7avdWWUif6VhqAaBpgMCb3uTQA0QSAaAJANAEgmgAQTQCIJgBEEwCiCQDRBIBoAkA0ASCaABBNAIgmAEQTAKIJANEEgGgCQLTp/ye41e6Lo3+DGcfQAESbtgFaTf6i/DxNkEUDEG26Bmg9+Zc0QRYNQLRhG+DoSQ+vNADRujfAqJP+qPPylGksGoBopzfAUZN1Fsvr1wh9aQCiCUBnr42Q3oo9CQDRTl8DtHLUPrmj72xOWxqAaNM2QJnUrZrA5M+kAYh2egO0mtit9Tovu0L2pQGIdnoDHLUz+lL5nFY7r7di4o9FAxDt8vRyu434G6id3LUTtvbz7jUPc9AARBu2AeAMGoBoAkA0ASCaABBNAIgmAEQTAKIJANEEgGgCQDQBINofZCd9cd4u7r0AAAAASUVORK5CYII="); --w95-tile-size: 96px 64px; }
+
+:root.web95-geo:not(.web95-off),
+:root.web95-geo:not(.web95-off) body {
+  background: var(--w95-page) var(--w95-tile) repeat 0 0 / var(--w95-tile-size) !important;
+}
+/* page surfaces turn see-through so the tile shows... */
+:root.web95-geo:not(.web95-off) [data-w95bg]:not([data-w95pin], [data-w95dot], [data-w95field]) {
+  background-color: transparent !important;
+}
+/* ...but menus, sticky bars and pop-ups stay solid so they're readable */
+:root.web95-geo:not(.web95-off) [data-w95bg][data-w95pin]:not([data-w95dot], [data-w95field]) {
+  background: var(--w95-page) var(--w95-tile) repeat 0 0 / var(--w95-tile-size) !important;
+}
+
+/* starfield: light text on black, like every space fan's homepage */
+:root.web95-geo.web95-tile-stars:not(.web95-off) body :where(*:not(web95-frame, web95-geo, svg, svg *)) { color: #ffffff !important; }
+:root.web95-geo.web95-tile-stars:not(.web95-off) body svg[data-w95ink] { color: #ffffff !important; }
+:root.web95-geo.web95-tile-stars:not(.web95-off) body a:link:not([data-w95imglink]) { color: #00ffff !important; }
+:root.web95-geo.web95-tile-stars:not(.web95-off) body a:visited:not([data-w95imglink]) { color: #ff99ff !important; }
+:root.web95-geo.web95-tile-stars:not(.web95-off) body a:link:not([data-w95imglink]):active,
+:root.web95-geo.web95-tile-stars:not(.web95-off) body a:visited:not([data-w95imglink]):active { color: #ffff00 !important; }
+:root.web95-geo:not(.web95-off) body a[href] :where(*:not(svg, svg *)) { color: inherit !important; }
+/* logo links on the starfield sit on a white box, like a non-transparent GIF */
+:root.web95-geo.web95-tile-stars:not(.web95-off) body a[data-w95imglink] { color: #000000 !important; background-color: #ffffff !important; box-shadow: 0 0 0 4px #ffffff !important; }
+
+/* controls keep black text on their grey/white faces */
+:root.web95-geo:not(.web95-off) body :is(button, input, textarea, select, [data-w95field]),
+:root.web95-geo:not(.web95-off) body :is(button, [data-w95field]) :where(*:not(svg, svg *)) { color: #000000 !important; }
+
+/* headings in Comic Sans, of course */
+:root.web95-geo:not(.web95-off) body :where(h1, h2, h3, h4) {
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive !important;
+  color: #cc0000 !important;
+}
+:root.web95-geo.web95-tile-stars:not(.web95-off) body :where(h1, h2, h3, h4) { color: #ffff00 !important; }
+:root.web95-geo:not(.web95-off) body :where(h1, h2, h3, h4) :where(*:not(svg, svg *)) { color: inherit !important; }
+:root.web95-geo:not(.web95-off) body :where(h1, h2, h3, h4) :where(*:not(svg, svg *, i, [class*="icon" i], [class*="material" i], [class*="symbol" i], [aria-hidden="true"])) {
+  font-family: inherit !important;
+}
+
+/* rainbow dividers */
+:root.web95-geo:not(.web95-off) body hr {
+  height: 6px !important;
+  border: none !important;
+  background: linear-gradient(90deg, #ff0000 0 14.28%, #ff9900 0 28.57%, #ffff00 0 42.85%, #00ff00 0 57.14%,
+    #00ffff 0 71.42%, #0000ff 0 85.71%, #ff00ff 0) !important;
 }
